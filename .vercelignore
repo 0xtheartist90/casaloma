@@ -1,0 +1,27 @@
+node_modules
+.next
+.git
+tsconfig.tsbuildinfo
+next-env.d.ts
+.env*
+.vercel
+.next-*
+
+# This folder's working files: the photo set, the words and facts, the screenshots. Local only, never deployed.
+/photos
+/screenshots
+/copy.md
+/facts.md
+/design.md
+/DESIGN.md
+/theme.md
+/PRODUCT.md
+/CLAUDE.md
+
+# Test browser profiles and stray images
+/.playwright*
+/test-results
+/playwright-report
+/tmp
+/*.png
+/*.jpg

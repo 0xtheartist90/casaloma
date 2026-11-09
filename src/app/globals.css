@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* The shared page mechanics. The venue's tokens and its look come from src/content/venues/<slug>.css through the
+   @venue/theme.css alias. */
+
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; }
+
+@media (max-width: 1023px) {
+  /* Focused items stay clear of the sticky bar. Lenis and the browser read the same scroll-padding. */
+  html { scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+}

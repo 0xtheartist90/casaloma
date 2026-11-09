@@ -1,0 +1,109 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/.next-*/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+
+# env files (never commit keys)
+.env*
+
+# vercel (this page's own new project only, never another venue's link)
+.vercel
+
+# the folder's photo set and screenshots (only vetted cuts reach public/)
+/photos/
+/screenshots/
+
+.vercel
+
+# GitHub safety block (Amelia, 9 Nov 2026): never commit builds, links, keys or logs
+node_modules/
+.next/
+.next-*/
+.vercel/
+.env*
+*.log
+.DS_Store
+out/
+dist/
+*.pem
+*.key
+*.tsbuildinfo
+.claude/settings.local.json
+.playwright*/
+.playwright-mcp/
+test-results/
+playwright-report/
+*apikey*
+*api-key*
+*credentials*
+*secret*
+*token*.txt
+# Original photo sets stay local (only the prepared cuts in public/ ship), and test browser profiles never go in git
+/photos/
+**/profile-before/
+**/profile-after/
+**/chrome-profile*/
+
+# Internal team tooling and notes stay local (Amelia, 9 Nov 2026): the repo holds what Vercel deploys
+.claude/
+_bmad/
+docs/team/
+.impeccable/
+*.zip
+/docs/
+/hooks/
+/tools/
+/data/
+/issues/
+/screenshots/
+/newlandingpageplans/
+/media/
+/mediatouse/
+/DaNicoMedia/
+/bluebovinemedia/
+/newClientPhotos/
+/CLAUDE.md
+/HANDOFF*.md
+/IMPORTANT-SYNC-FIRST-ONCE.md
+/PRODUCT.md
+/DESIGN.md
+/design.md
+/theme.md
+/copy.md
+/facts.md
+/*.png
+/*.jpg
+/tmp/
+# Mirrors of this folder's .vercelignore (never deployed, so not part of the page)
+node_modules
+.next
+tsconfig.tsbuildinfo
+next-env.d.ts
+.env*
+.vercel
+.next-*
+/photos
+/screenshots
+/copy.md
+/facts.md
+/design.md
+/DESIGN.md
+/theme.md
+/PRODUCT.md
+/CLAUDE.md
+/.playwright*
+/test-results
+/playwright-report
+/tmp
+/*.png
+/*.jpg
