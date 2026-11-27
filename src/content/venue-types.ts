@@ -18,6 +18,8 @@ export type TicketCard = {
   where: "ga-card" | "holiday" | "lights";
   /** The holiday cards come off after January 2, 2027 (CV-40). */
   holiday?: boolean;
+  /** 28 Nov 2026: the arch window at the top of the card. */
+  photo?: Pic;
   dark?: boolean;
 };
 /** One tab of the rooms and sights (8 Nov): its label, its ruled lines, two real photos. */
@@ -72,6 +74,8 @@ export type VenueConfig = {
     description: string;
     photo: Photo;
     photoPhone: Photo;
+    /** 28 Nov 2026: the first screen's film, over the photo on desktop. */
+    heroVideo?: string;
     hours: string;
     buy: string;
     rows: Record<string, VisitRow>;
@@ -93,7 +97,7 @@ export type VenueConfig = {
     /** 9 Nov: the ticket cards, directly under the first screen. */
     tickets: { heading: string; getsLabel: string; notLabel: string; holidayJump: string; cards: TicketCard[] };
     /** 9 Nov: What to see, one section in walking order. */
-    tour: { heading: string; intro: string[]; introPhotos: Pic[]; stops: Stop[] };
+    tour: { heading: string; intro: string[]; introPhotos: Pic[]; stops: Stop[]; /** 28 Nov 2026: beside the intro. */ portrait?: Pic };
     holidayPhoto?: Pic;
     film: { ship: boolean; src: string; poster: string; width: number; height: number; label: string; bytes: number };
     expectPhoto: Pic;

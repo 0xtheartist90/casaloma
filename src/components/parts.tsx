@@ -50,11 +50,16 @@ export function CallLink({ tel, cta }: { tel: string; cta: string }) {
   );
 }
 
+// 28 Nov 2026: the wordmark and the address beside Privacy, on the night green (the address is the ruled line CV-61).
 export function SiteFooter() {
+  const address = venue.visit.here.lines[0];
   return (
     <footer className="cl-footer">
-      <div className="cl-wrap">
-        <a className="cl-link" href="/privacy">
+      <div className="cl-wrap cl-footer-in">
+        {/* eslint-disable-next-line @next/next/no-img-element -- a small prepared wordmark */}
+        <img className="cl-logo cl-footer-logo" src={venue.brand.logoWhite} alt={venue.name} width={venue.brand.logoWidth} height={venue.brand.logoHeight} />
+        {typeof address === "string" && <p className="cl-footer-address">{address}</p>}
+        <a className="cl-link cl-footer-privacy" href="/privacy">
           {venue.privacyLabel}
         </a>
       </div>

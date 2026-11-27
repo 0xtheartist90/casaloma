@@ -15,6 +15,7 @@ import { CallLink, SiteFooter } from "./parts";
 import { Lightbox } from "./lightbox";
 import { Frame, Tile } from "./photos";
 import { PageBehaviour } from "./page-behaviour";
+import { Reveal } from "./reveal";
 import { SmoothScroll } from "./smooth-scroll";
 import { StickyBar } from "./sticky-bar";
 
@@ -231,6 +232,7 @@ export function EventsPage({ row }: { row: string }) {
       </StickyBar>
       <Lightbox />
       <PageBehaviour />
+      <Reveal />
       <SmoothScroll />
     </>
   );

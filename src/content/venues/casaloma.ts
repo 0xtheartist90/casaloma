@@ -41,6 +41,20 @@ const PH = {
   visitors: pic("visitors", 552, 640, "Three visitors, seen from behind, looking at a portrait"),
   cafe: pic("cafe", 1600, 1067, "The Liberty Cafe", "Liberty Cafe"),
   castleDusk: pic("castle-dusk", 2400, 1601, "Casa Loma at dusk, its windows lit"),
+  // 28 Nov 2026: the ticket cards' photos, each cut to the card's own shape (1.83 to 1) at full size, so the browser never
+  // stretches or guesses the crop. General Admission: the drawing room (its rooms are the ticket); the two holiday cards
+  // from the new photos (Downloads/casa loma: 3, the decorated corridor; 4, the castle lit at night beside its tree).
+  ticketGa: pic("ticket-ga", 1600, 874, "A drawing room with gilded walls, a chandelier and a marble fireplace"),
+  ticketChristmas: pic("ticket-christmas-visitors", 1440, 786, "Two visitors walking down a corridor hung with garlands and wreaths, toward a lit doorway"),
+  ticketLights: pic("ticket-lights-entrance", 1440, 786, "Casa Loma's entrance at night, a large lit star and lit reindeer beside a tall Christmas tree"),
+  // 28 Nov 2026: the Liberty Cafe itself (sent by the user), in place of the coffee-and-pastry close-up.
+  libertyCafe: pic("liberty-cafe", 2000, 1357, "The Liberty Cafe, a room of tables and chairs with panelled walls, arched doorways and paintings", "Liberty Cafe"),
+  // 28 Nov 2026: the Queen's Own Rifles museum corridor, casaloma.ca/exhibits (IMG_1279-Edit.jpg, its alt: the museum).
+  qorMuseum: pic("qor-museum", 2000, 1333, "A long corridor hung with regimental portraits, with display cases of rifles and uniforms", "Queen's Own Rifles museum"),
+  // 28 Nov 2026: Sir Henry Pellatt's portrait in the Queen's Own Rifles uniform (sent by the user), beside What to see.
+  sirHenry: pic("sir-henry-pellatt", 465, 660, "A painted portrait of Sir Henry Pellatt in a dark regimental uniform with medals and gold braid", "Sir Henry Pellatt"),
+  // 28 Nov 2026: an evening event in the gardens (Downloads/casa loma: 14), in place of the small, red-lit corporate-party.
+  gardensEveningEvent: pic("gardens-evening-event", 1126, 2000, "Guests at round tables in the gardens below Casa Loma at sunset"),
   castleFront: pic("castle-front", 1600, 1067, "The front of Casa Loma by day"),
   dome: { src: `${P}/conservatory-dome.jpg`, width: 1400, height: 787, alt: "The Conservatory's stained glass dome by daylight", name: "Conservatory" },
   libraryCorporate: pic("library-corporate", 1200, 800, "The Library set with a stage, armchairs and two screens", "Library"),
@@ -98,7 +112,7 @@ export const config: VenueConfig = {
     logoHeight: 149,
     favicon: `${B}/icon-64.png`,
     appleIcon: `${B}/icon-180.png`,
-    themeColor: "#1d5a9e",
+    themeColor: "#1d1d1f", // 28 Nov 2026: charcoal, with the brass accent
   },
   // TicketWeb, General Admission, org 226633, the calendar (facts.md "Files and pages a page could link"; ledger INT7).
   // Check it against the new site after 11 Nov: "the ticket link goes to whatever the new site sells through" (design.md).
@@ -121,6 +135,8 @@ export const config: VenueConfig = {
     description: "Tour Casa Loma, a castle completed in 1914 with 98 rooms, in midtown Toronto. Open 9:30 am to 5 pm, last admission 4:30 pm. Buy tickets online.", // CV-81
     photo: { src: `${P}/visit-castle.jpg`, alt: "Casa Loma by day, its two towers and red roofs", width: 2400, height: 1350 },
     photoPhone: { src: `${P}/visit-castle-phone.jpg`, alt: "Casa Loma by day, its two towers and red roofs", width: 1400, height: 875 },
+    // 28 Nov 2026: casaloma.ca's own aerial film (Casa-Loma-Website-Vid-3_4-1.mp4, 1280 x 720, 41 s, muted loop).
+    heroVideo: "/venues/casaloma/video/casaloma-aerial.mp4",
     hours: "Open 9:30 am to 5 pm. Last admission 4:30 pm.", // CV-2
     buy: "Buy Tickets", // CV-4, CV-70
     rows: {
@@ -192,7 +208,7 @@ export const config: VenueConfig = {
     // ------------------------------------------------------------- 8 Nov, Sally's plan (NEW-PAGES-DESIGN-AUDIT-2026-11-07.md)
     // The top bar's links reuse the ruled headings.
     nav: [
-      { href: "#tickets", label: "With your ticket" }, // CV-30
+      { href: "#ticket-cards", label: "With your ticket" }, // CV-30 (28 Nov 2026: lands the cards, all three whole under the bar)
       { href: "#inside", label: "What to see" }, // CV-20
       { href: "#here", label: "Getting here" }, // CV-60
     ],
@@ -223,6 +239,7 @@ export const config: VenueConfig = {
             "Dinner at BlueBlood Steakhouse is booked separately.", // CV-55
           ],
           note: "General Admission is for a date and time, bought online.", // CV-31, its first sentence
+          photo: PH.ticketGa,
           where: "ga-card",
         },
         {
@@ -237,6 +254,7 @@ export const config: VenueConfig = {
             "Holiday Lights in the gardens. Add it at checkout, for the same date, after 5:30 pm.", // NEW, same page: "unless upgrade is added", "valid on the same date, after 5:30pm"
           ],
           note: "Tickets are for the date and time shown, exchange only.", // CV-46 (Sage: the source says it of Christmas tickets)
+          photo: PH.ticketChristmas,
           where: "holiday",
           holiday: true,
         },
@@ -250,6 +268,7 @@ export const config: VenueConfig = {
           ],
           not: ["No tour inside the castle.", "Strollers are not permitted."], // CV-45
           note: "Entrance at Davenport and Walmer.", // CV-45
+          photo: PH.ticketLights,
           where: "lights",
           holiday: true,
           dark: true,
@@ -259,6 +278,7 @@ export const config: VenueConfig = {
     // 9 Nov: What to see, one section in walking order (merges the mosaic and the tabs, which repeated each other).
     tour: {
       heading: "What to see", // CV-20
+      portrait: PH.sirHenry,
       intro: [
         "Sir Henry Pellatt's castle was completed in 1914, with 98 rooms. He and Lady Mary Pellatt lived here less than ten years before financial trouble forced him to leave.", // NEW, R1 (/experience-the-castle/, /history/)
         "Secret passages, and rooms with period furnishings, designed by architect EJ Lennox.", // CV-21
@@ -274,7 +294,7 @@ export const config: VenueConfig = {
         stop("library", "Main floor", "Library", "A long panelled room with the original herringbone oak floors, crystal chandeliers and bookshelves.", [PH.library5, PH.library6]), // R3
         stop("conservatory", "Main floor", "Conservatory", "A bright room of windows over the gardens, under an Italian stained glass dome, with a wrought iron fountain and a rose marble floor.", [PH.dome]), // R4
         stop("family", "Main and second floors", "Sir Henry's rooms", "Original early 20th century living quarters, with period furnishings: Sir Henry's study and suite, the Windsor Room and the Round Room.", [PH.henryStudy, PH.henrySuite, PH.windsor, PH.roundRoom]), // R6, R8, R9 (names only)
-        stop("qor", "Third floor", "Queen's Own Rifles museum", "The Queen's Own Rifles of Canada Regimental Museum fills much of the third floor. Sir Henry rose from private to command the regiment, from 1901 to 1912. Included with General Admission.", []), // R10, no photo on file
+        stop("qor", "Third floor", "Queen's Own Rifles museum", "The Queen's Own Rifles of Canada Regimental Museum fills much of the third floor. Sir Henry rose from private to command the regiment, from 1901 to 1912. Included with General Admission.", [PH.qorMuseum]), // R10; photo 28 Nov 2026, casaloma.ca/exhibits
         stop("intelligence", "Third floor", "2 Intelligence and Camp X", "In the Austin Room: uniforms, photographs, tools and spy gear, from combat knives to suitcase radio sets. In the Second World War, the castle was home to Station M, a secret workshop that made gadgets for the SOE and Camp X.", [PH.intelligence]), // R11, R12 (Station M only)
         stop("group-of-seven", "Third floor", "Group of Seven collection", "Artwork by members of the Group of Seven, active from 1920 to 1933.", [PH.groupOfSeven]), // R13
         stop("towers", "Towers", "Norman and Scottish Towers", "Spiral stairs climb to the two towers, with views over the city. The Scottish Tower closes at 3 pm Wednesday to Friday and 1 pm on weekends. The Norman Tower stays open.", [PH.towerStair, PH.spiral, PH.towerOut]), // R14, CV-23, CV-52
@@ -314,12 +334,16 @@ export const config: VenueConfig = {
     more: [
       {
         title: "Liberty Cafe",
-        photo: PH.cafe,
-        lines: ["The Liberty Cafe, on the lower level, is open 10 am to 4 pm, with admission. No outside food or drink inside.", "Dinner at BlueBlood Steakhouse is booked separately."], // CV-54, CV-55
+        photo: PH.libertyCafe,
+        // 28 Nov 2026, the user: shorter. CV-54 cut down, no new facts; CV-55 (BlueBlood) dropped here, it stays on the
+        // General Admission card. For Ines: this card no longer reads word for word as RULED COPY.
+        lines: ["On the lower level, 10 am to 4 pm, with admission. No outside food or drink."], // from CV-54
       },
       {
         title: "Escape games",
-        photo: PH.spiral,
+        // 28 Nov 2026: the dark tunnel, sharp (the spiral was 427 px wide). casaloma.ca's own escape images are illustrated
+        // posters with partner logos, so not used.
+        photo: PH.tunnel2,
         // NEW, 8 Nov, for Ines: the five names in facts.md, "Escape games, separate tickets". CV-33 stays in the list above.
         lines: ["Murdoch Mysteries, Escape From the Tower, King of the Bootleggers, Station M and The Dragon's Song."],
       },
@@ -400,7 +424,7 @@ export const config: VenueConfig = {
       // 8 Nov: an evening event, a lit stage, a long dinner set. None repeats a space band. No room name where the site gives none.
       // 9 Nov: the evening event moved to the Conservatory gallery; a reception with no room name in its place. They enlarge.
       // 8 Nov: event-reception is off (a branded drinks sign); the evening event is back in its place, with no room name.
-      photos: [PH.corporateParty, PH.stageLit, PH.dinnerSet], // beside CE-31, CE-32, CE-33
+      photos: [PH.gardensEveningEvent, PH.stageLit, PH.dinnerSet], // beside CE-31, CE-32, CE-33 (28 Nov: gardens event for corporate-party)
     },
     panelPhoto: PH.dome,
     // 9 Nov (Roy): what each space suits, under its name. NEW lines for Quill and Ines, each from the venue's own words

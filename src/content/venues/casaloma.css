@@ -2,11 +2,11 @@
    (design.md, theme.md). The stained glass band is gone (Roy, 7 Nov: a blurry, upscaled file). It must not look like
    BlueBlood: no black with gold. Provisional until the new casaloma.ca is read, about 11 Nov.
 
-   Contrast, WCAG formula: white on the button #2c7c70 5.0:1; ink on plaster 15.6:1; soft ink on plaster 8.2:1. */
+   Contrast, WCAG formula: white on the button #8c6d46 5.0:1; ink on plaster 15.6:1; soft ink on plaster 8.2:1. */
 
 :root {
-  --cl-teal: #2c7c70;
-  --cl-teal-press: #236459;
+  --cl-accent: #8c6d46;
+  --cl-accent-press: #6f5535;
   --cl-plaster: #f4efec;
   --cl-rule: #d2c6c2;
   --cl-ink: #1a1716;
@@ -48,42 +48,56 @@ html body[data-venue] { font-variant-numeric: lining-nums; font-family: var(--fo
 /* ---------------------------------------------------------------- the one button */
 .cl-btn {
   display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 0 20px;
-  background: var(--cl-teal); color: #fff; border: 0; border-radius: 0;
+  background: var(--cl-accent); color: #fff; border: 0; border-radius: 0;
   font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 1.1; text-decoration: none; text-align: center;
   transition: background-color 150ms ease-out;
 }
-@media (hover: hover) and (pointer: fine) { .cl-btn:hover { background: var(--cl-teal-press); } }
-.cl-btn:active { background: var(--cl-teal-press); }
+@media (hover: hover) and (pointer: fine) { .cl-btn:hover { background: var(--cl-accent-press); } }
+.cl-btn:active { background: var(--cl-accent-press); }
 
-/* ---------------------------------------------------------------- /visit first screen, 8 Nov (Sally's V1, option A)
-   The photo's own sky, untouched: no wash, no deepening. The words sit on plaster beside the castle, as Don Alfonso's split.
-   Phone: the plaster stack, then the whole castle under it, all in the first screen. */
-.cl-vhero { position: relative; display: flex; flex-direction: column; background: var(--cl-plaster); color: var(--cl-ink); }
-.cl-vhero-stack { position: relative; z-index: 2; display: grid; justify-items: center; padding: 22px var(--gutter) 20px; text-align: center; }
-.cl-vhero-stack .cl-logo { width: min(50vw, 200px); }
+/* ---------------------------------------------------------------- /visit first screen, 28 Nov 2026 redesign
+   The castle full screen, as on casaloma.ca: a dark wash low and at the top for the words, the white wordmark on the photo,
+   the line, the heading and both doors low on the left. The photo settles from a slight zoom; reduced motion keeps it still. */
+.cl-vhero { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: max(600px, 100svh); padding: 0 var(--gutter) 40px; overflow: hidden; color: #fff; background: var(--cl-night); }
+.cl-vhero-photo { position: absolute; inset: 0; z-index: -2; display: block; }
+.cl-vhero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; animation: cl-settle 2400ms var(--ease-out) both; }
+@keyframes cl-settle { from { transform: scale(1.08); } }
+.cl-vhero-wash { position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(to bottom, rgb(16 16 18 / 0.62) 0%, rgb(16 16 18 / 0) 26%),
+  linear-gradient(to top, rgb(16 16 18 / 0.92) 0%, rgb(16 16 18 / 0.7) 32%, rgb(16 16 18 / 0.1) 62%, rgb(16 16 18 / 0) 100%); }
+.cl-vhero-head { position: absolute; inset: 0 0 auto 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: max(20px, env(safe-area-inset-top)) var(--gutter) 0; }
+.cl-vhero-logo { width: min(44vw, 176px); filter: drop-shadow(0 1px 12px rgb(0 0 0 / 0.35)); }
+.cl-vhero-hours { display: none; margin: 0; padding: 9px 18px; border: 1px solid rgb(255 255 255 / 0.22); border-radius: 999px; background: rgb(16 16 18 / 0.38); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; color: #fff; }
+.cl-vhero-stack { max-width: 1100px; }
+.cl-vhero-proof { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255 255 255 / 0.9); }
+.cl-vhero-proof::before { content: ""; width: 32px; height: 1px; background: var(--cl-accent-light); flex: none; }
 .cl-vhero-h1 {
-  margin: 14px 0 0; max-width: 11em;
-  font-family: var(--font-display); font-weight: 400; font-size: calc(clamp(2.375rem, 11vw, 3.75rem) * var(--h1-scale, 1)); line-height: 1.02; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance;
+  margin: 0; max-width: 10em;
+  font-family: var(--font-display); font-weight: 400; font-size: calc(clamp(3rem, 13.5vw, 4.5rem) * var(--h1-scale, 1)); line-height: 0.94; letter-spacing: 0.005em; text-transform: uppercase; text-wrap: balance;
+  text-shadow: 0 2px 30px rgb(0 0 0 / 0.25);
 }
-.cl-vhero-proof { margin: 10px 0 0; font-family: var(--font-display); font-size: 1.3125rem; line-height: 1.3; color: var(--cl-ink); }
-.cl-vhero-hours { margin: 4px 0 0; font-size: 0.9375rem; line-height: 1.45; color: var(--cl-ink-soft); text-wrap: balance; }
-.cl-vhero-action { width: 100%; max-width: 560px; margin: 16px 0 0; }
-.cl-vhero-photo { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; }
-.cl-vhero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-
+.cl-vhero-actions { display: grid; gap: 10px; margin-top: 28px; }
+.cl-vhero-cue { display: none; }
 @media (min-width: 1024px) {
-  /* The photo keeps its whole frame (4:3) and fills the right; the mosaic's first row peeks under the fold. */
-  .cl-vhero { display: grid; grid-template-columns: minmax(380px, 36fr) 64fr; height: clamp(560px, calc(100svh - 180px), 900px); }
-  .cl-vhero-stack { align-content: center; justify-items: start; padding: 48px var(--edge); text-align: left; }
-  .cl-vhero-stack .cl-logo { width: clamp(200px, 17vw, 300px); }
-  .cl-vhero-h1 { margin-top: clamp(22px, 2.4vw, 40px); max-width: 9em; font-size: calc(clamp(3rem, 4.2vw, 4.75rem) * var(--h1-scale, 1)); }
-  .cl-vhero-proof { margin-top: 18px; font-size: clamp(1.375rem, 1.6vw, 1.75rem); }
-  .cl-vhero-hours { margin-top: 6px; font-size: 1rem; }
-  .cl-vhero-action { width: auto; margin-top: 28px; }
-  .cl-vhero .cl-btn { width: auto; min-height: 56px; padding: 0 44px; }
-  .cl-vhero-photo { aspect-ratio: auto; height: 100%; }
-  .cl-vhero-photo img { object-position: 50% 35%; }
+  .cl-vhero { min-height: clamp(640px, 100svh, 1100px); padding: 0 var(--edge) clamp(48px, 7vh, 88px); }
+  .cl-vhero-photo img { object-position: 50% 38%; }
+  .cl-vhero-wash { background:
+    linear-gradient(to bottom, rgb(16 16 18 / 0.55) 0%, rgb(16 16 18 / 0) 22%),
+    linear-gradient(to top, rgb(16 16 18 / 0.86) 0%, rgb(16 16 18 / 0.42) 34%, rgb(16 16 18 / 0) 60%),
+    linear-gradient(to right, rgb(16 16 18 / 0.62) 0%, rgb(16 16 18 / 0.2) 45%, rgb(16 16 18 / 0) 65%); }
+  .cl-vhero-head { padding: 32px var(--edge) 0; }
+  .cl-vhero-logo { width: clamp(190px, 14vw, 250px); }
+  .cl-vhero-hours { display: block; }
+  .cl-vhero-proof { margin-bottom: 22px; font-size: 0.8125rem; }
+  .cl-vhero-h1 { max-width: 11em; font-size: calc(clamp(4.25rem, 7.4vw, 8.5rem) * var(--h1-scale, 1)); }
+  .cl-vhero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+  .cl-vhero-actions .cl-btn { width: auto; }
+  .cl-vhero-cue { position: absolute; right: var(--edge); bottom: clamp(48px, 7vh, 88px); display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 50%; color: #fff; transition: background-color 200ms ease-out, border-color 200ms ease-out; }
+  .cl-vhero-cue span { width: 9px; height: 9px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; rotate: 45deg; translate: 0 -2px; animation: cl-cue 2200ms ease-in-out infinite; }
+  .cl-vhero-cue:hover { background: rgb(255 255 255 / 0.12); border-color: #fff; }
 }
+@keyframes cl-cue { 0%, 100% { translate: 0 -4px; } 50% { translate: 0 2px; } }
+@media (prefers-reduced-motion: reduce) { .cl-vhero-photo img, .cl-vhero-cue span { animation: none; } }
 
 /* ---------------------------------------------------------------- sections */
 .cl-section { padding-block: 44px; }
@@ -120,7 +134,7 @@ html body[data-venue] { font-variant-numeric: lining-nums; font-family: var(--fo
 
 /* ---------------------------------------------------------------- the sticky action (phones and tablets) */
 .cl-bar {
-  position: fixed; inset: auto 0 0 0; z-index: 40; padding-bottom: env(safe-area-inset-bottom); background: var(--cl-teal);
+  position: fixed; inset: auto 0 0 0; z-index: 40; padding-bottom: env(safe-area-inset-bottom); background: var(--cl-accent);
   transform: translateY(110%); visibility: hidden; transition: transform 160ms var(--ease-out), visibility 0s linear 160ms;
 }
 .cl-bar[data-show] { transform: none; visibility: visible; transition: transform 220ms var(--ease-out), visibility 0s; }
@@ -162,7 +176,7 @@ html body[data-venue] { font-variant-numeric: lining-nums; font-family: var(--fo
 }
 
 /* ---------------------------------------------------------------- the panel: plaster, form 546 */
-.cl-panel { --ts-theme-primary: var(--cl-teal); --ts-theme-primary-rgb: 44, 124, 112; background: var(--cl-plaster); color: var(--cl-ink); }
+.cl-panel { --ts-theme-primary: var(--cl-accent); --ts-theme-primary-rgb: 140, 109, 70; background: var(--cl-plaster); color: var(--cl-ink); }
 .cl-panel-in { padding: 18px var(--gutter) 22px; }
 @media (min-width: 1024px) {
   .cl-panel-in { padding: 16px 30px 18px; }
@@ -199,7 +213,7 @@ html body[data-venue] { font-variant-numeric: lining-nums; font-family: var(--fo
 /* Thank-you. */
 .cl-ts-sent { text-align: left; }
 .cl-ts[data-state="sent"] .cl-ts-sent { padding-block: 24px; }
-.cl-ts-check { display: block; margin-bottom: 14px; fill: none; stroke: var(--cl-teal); stroke-width: 2; }
+.cl-ts-check { display: block; margin-bottom: 14px; fill: none; stroke: var(--cl-accent); stroke-width: 2; }
 .cl-ts-check path { stroke-dasharray: 34; stroke-dashoffset: 34; animation: cl-draw 400ms var(--ease-out) 120ms forwards; }
 @keyframes cl-draw { to { stroke-dashoffset: 0; } }
 .cl-ts-sent-h { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; line-height: 1.15; color: var(--cl-ink); }
@@ -272,7 +286,7 @@ body .cl-ts #dynamic_lead_form > p.tripleseat-dlf-text { margin: 0; font-size: 0
 
 /* The privacy box: visible, unticked, Tripleseat's own words. */
 body .cl-ts #dynamic_lead_form .tripleseat-dlf-checkbox-item { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 10px; align-items: start; }
-body .cl-ts #dynamic_lead_form .tripleseat-dlf-checkbox { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--cl-teal); }
+body .cl-ts #dynamic_lead_form .tripleseat-dlf-checkbox { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--cl-accent); }
 body .cl-ts #dynamic_lead_form .tripleseat-dlf-checkbox-label { font-size: 0.75rem; font-weight: 300; line-height: 1.45; color: var(--cl-ink); }
 body .cl-ts #dynamic_lead_form .tripleseat-dlf-checkbox-label a { color: inherit; text-decoration: underline; }
 
@@ -281,11 +295,11 @@ body .cl-ts #dynamic_lead_form .tripleseat-dlf-captcha-container { min-height: 7
 @media (max-width: 359px) { body .cl-ts #dynamic_lead_form .g-recaptcha { transform: scale(0.86); transform-origin: 0 0; } }
 body .cl-ts #dynamic_lead_form .tripleseat-dlf-submit {
   display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 0 16px;
-  background: var(--cl-teal); color: #fff; border: 0; border-radius: 0; cursor: pointer;
+  background: var(--cl-accent); color: #fff; border: 0; border-radius: 0; cursor: pointer;
   font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 1.1;
   transition: background-color 150ms ease-out, opacity 150ms ease-out;
 }
-@media (hover: hover) and (pointer: fine) { body .cl-ts #dynamic_lead_form .tripleseat-dlf-submit:hover { background: var(--cl-teal-press); } }
+@media (hover: hover) and (pointer: fine) { body .cl-ts #dynamic_lead_form .tripleseat-dlf-submit:hover { background: var(--cl-accent-press); } }
 body .cl-ts #dynamic_lead_form .tripleseat-dlf-submit[disabled] { opacity: 0.6; cursor: progress; }
 
 /* Tripleseat's errors. */
@@ -299,7 +313,7 @@ body .cl-ts #dynamic_lead_form .errorExplanation ul { margin: 0; padding-left: 1
 /* The start time list hangs from the page's body. */
 body div.timeselect { width: 150px; background: #fff; border: 1px solid var(--cl-field-line); border-radius: 0; font-family: var(--font-text); font-size: 0.8125rem; }
 body div.timeselect a { height: 26px; line-height: 26px; padding: 0 12px; color: var(--cl-ink); }
-body div.timeselect a:hover, body div.timeselect a.hover { background: var(--cl-teal); color: #fff; }
+body div.timeselect a:hover, body div.timeselect a.hover { background: var(--cl-accent); color: #fff; }
 
 /* ---------------------------------------------------------------- /events sections */
 .cl-spaces-top { display: grid; gap: 24px; margin-bottom: 28px; }
@@ -347,12 +361,12 @@ body div.timeselect a:hover, body div.timeselect a.hover { background: var(--cl-
 .cl-p-small { font-size: 0.875rem; }
 .cl-under { display: flex; justify-content: center; margin-top: 28px; }
 .cl-under-left { justify-content: flex-start; }
-::selection { background: var(--cl-teal); color: #fff; }
+::selection { background: var(--cl-accent); color: #fff; }
 
 /* The outlined button: clear, never a plain link. */
-.cl-btn-line { width: auto; min-height: 52px; padding: 0 32px; background: transparent; color: var(--cl-teal); border: 1.5px solid var(--cl-teal); font-size: 1.375rem; }
-@media (hover: hover) and (pointer: fine) { .cl-btn-line:hover { background: var(--cl-teal); color: #fff; } }
-.cl-btn-line:active { background: var(--cl-teal); color: #fff; }
+.cl-btn-line { width: auto; min-height: 52px; padding: 0 32px; background: transparent; color: var(--cl-accent); border: 1.5px solid var(--cl-accent); font-size: 1.375rem; }
+@media (hover: hover) and (pointer: fine) { .cl-btn-line:hover { background: var(--cl-accent); color: #fff; } }
+.cl-btn-line:active { background: var(--cl-accent); color: #fff; }
 .cl-btn-on-dark { color: #fff; border-color: #fff; }
 @media (hover: hover) and (pointer: fine) { .cl-btn-on-dark:hover { background: #fff; color: var(--cl-ink); } }
 @media (max-width: 599px) { .cl-under .cl-btn-line, .cl-hcard .cl-btn-line { width: 100%; } }
@@ -422,7 +436,7 @@ body div.timeselect a:hover, body div.timeselect a.hover { background: var(--cl-
 .cl-hcard-photo { aspect-ratio: 4 / 3; max-width: none; }
 .cl-hcard-photo img { object-position: 50% 35%; }
 .cl-hcard-words { padding: 24px var(--gutter) 28px; }
-.cl-hcard-night { background: #1e3f3a; color: #fff; }
+.cl-hcard-night { background: #2a2a2d; color: #fff; }
 .cl-hcard-night .cl-h2, .cl-hcard-night .cl-p { color: #fff; }
 .cl-hcard-night .cl-p { color: rgb(255 255 255 / 0.86); }
 .cl-hcard .cl-btn { margin-top: 18px; }
@@ -435,7 +449,7 @@ body div.timeselect a:hover, body div.timeselect a.hover { background: var(--cl-
 
 /* ---------------------------------------------------------------- V4 and V5, the story and the rooms */
 .cl-story-top { display: grid; gap: 4px; margin-bottom: 26px; }
-.cl-year { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(5rem, 3rem + 10vw, 11rem); line-height: 0.85; letter-spacing: -0.02em; color: var(--cl-teal); }
+.cl-year { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(5rem, 3rem + 10vw, 11rem); line-height: 0.85; letter-spacing: -0.02em; color: var(--cl-accent); }
 @media (min-width: 1024px) { .cl-story-top { grid-template-columns: auto 1fr; align-items: end; column-gap: 40px; margin-bottom: 40px; } .cl-story-top .cl-h2 { margin-bottom: 6px; } }
 
 .cl-tablist { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
@@ -483,7 +497,7 @@ body div.timeselect a:hover, body div.timeselect a.hover { background: var(--cl-
 .cl-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; color: var(--cl-ink-soft); }
 .cl-steps li { position: relative; padding: 12px 0 12px 46px; border-top: 1px solid var(--cl-rule); counter-increment: step; max-width: 64ch; }
 .cl-steps li:first-child { border-top: 0; }
-.cl-steps li::before { content: counter(step); position: absolute; left: 0; top: 6px; font-family: var(--font-display); font-size: 1.875rem; line-height: 1; color: var(--cl-teal); }
+.cl-steps li::before { content: counter(step); position: absolute; left: 0; top: 6px; font-family: var(--font-display); font-size: 1.875rem; line-height: 1; color: var(--cl-accent); }
 @media (max-width: 1023px) { .cl-expect-photo .cl-frame { max-width: 360px; } }
 @media (min-width: 1024px) {
   .cl-expect { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); column-gap: 72px; align-items: start; }
@@ -550,7 +564,7 @@ body div.timeselect a:hover, body div.timeselect a.hover { background: var(--cl-
 }
 .cl-spaces-head { max-width: 760px; margin-bottom: 28px; }
 .cl-band { display: grid; gap: 18px; padding-block: 28px; border-top: 1px solid var(--cl-rule); }
-.cl-big { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(4.5rem, 3rem + 6vw, 8rem); line-height: 0.9; color: var(--cl-teal); }
+.cl-big { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(4.5rem, 3rem + 6vw, 8rem); line-height: 0.9; color: var(--cl-accent); }
 .cl-big-label { margin-left: 0.25em; font-size: 0.2em; font-weight: 400; color: var(--cl-ink-soft); letter-spacing: 0.04em; }
 .cl-band-name { margin-top: 10px; }
 .cl-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; margin: 14px 0 0; }
@@ -586,10 +600,6 @@ body div.timeselect a:hover, body div.timeselect a.hover { background: var(--cl-
 
 /* ================================================================ 9 Nov: Roy's feedback (Chloe's CRO brief, sections 2 and 3) */
 
-/* First screen, in season: the second door, under Buy Tickets, to the holiday cards. */
-.cl-vhero-jump { width: 100%; max-width: 560px; margin: 10px 0 0; }
-.cl-btn-jump-holiday { width: 100%; min-height: 48px; padding: 0 16px; font-size: 1.1875rem; }
-@media (min-width: 1024px) { .cl-vhero-jump { width: auto; margin-top: 12px; } .cl-btn-jump-holiday { width: auto; padding: 0 28px; } }
 
 /* Which ticket: one card each, what you get and what is not included, its own button. */
 .cl-tickets { padding-top: 36px; background: #ebe3de; }
@@ -598,23 +608,23 @@ body div.timeselect a:hover, body div.timeselect a.hover { background: var(--cl-
 .cl-tcard:focus { outline: none; }
 .cl-tcard-h { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; line-height: 1.12; color: var(--cl-ink); text-wrap: balance; }
 .cl-tcard-when { margin: 6px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--cl-ink-soft); }
-.cl-tcard-label { margin: 18px 0 6px; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cl-teal-press); }
+.cl-tcard-label { margin: 18px 0 6px; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cl-accent-press); }
 .cl-tcard-list { margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; line-height: 1.5; color: var(--cl-ink); }
 .cl-tcard-list li { position: relative; padding: 4px 0 4px 26px; }
-.cl-tcard-yes li::before { content: ""; position: absolute; left: 3px; top: 0.62em; width: 11px; height: 6px; border-left: 2px solid var(--cl-teal); border-bottom: 2px solid var(--cl-teal); rotate: -45deg; }
+.cl-tcard-yes li::before { content: ""; position: absolute; left: 3px; top: 0.62em; width: 11px; height: 6px; border-left: 2px solid var(--cl-accent); border-bottom: 2px solid var(--cl-accent); rotate: -45deg; }
 .cl-tcard-no li { color: var(--cl-ink-soft); }
 .cl-tcard-no li::before { content: ""; position: absolute; left: 3px; top: 0.78em; width: 12px; height: 1.5px; background: var(--cl-ink-soft); }
 .cl-tcard-note { margin: 14px 0 0; font-size: 0.875rem; color: var(--cl-ink-soft); }
 .cl-tcard-btn { margin-top: auto; }
 .cl-tcard > :nth-last-child(2) { margin-bottom: 20px; }
-.cl-tcard-night { background: #1e3f3a; border-color: #1e3f3a; }
+.cl-tcard-night { background: #2a2a2d; border-color: #2a2a2d; }
 .cl-tcard-night .cl-tcard-h, .cl-tcard-night .cl-tcard-list, .cl-tcard-night .cl-tcard-no li { color: #fff; }
 .cl-tcard-night .cl-tcard-when, .cl-tcard-night .cl-tcard-note { color: rgb(255 255 255 / 0.84); }
-.cl-tcard-night .cl-tcard-label { color: #bfe3dc; }
-.cl-tcard-night .cl-tcard-yes li::before { border-color: #bfe3dc; }
+.cl-tcard-night .cl-tcard-label { color: #d9c7a8; }
+.cl-tcard-night .cl-tcard-yes li::before { border-color: #d9c7a8; }
 .cl-tcard-night .cl-tcard-no li::before { background: rgb(255 255 255 / 0.7); }
 .cl-btn-night { background: #fff; color: var(--cl-ink); }
-@media (hover: hover) and (pointer: fine) { .cl-btn-night:hover { background: #e6efed; } }
+@media (hover: hover) and (pointer: fine) { .cl-btn-night:hover { background: #efe7da; } }
 @media (min-width: 1024px) {
   .cl-tickets { padding-top: 56px; }
   .cl-tcards-3 { grid-template-columns: 1.15fr 1fr 1fr; gap: 20px; }
@@ -638,14 +648,14 @@ body div.timeselect a:hover, body div.timeselect a.hover { background: var(--cl-
 .cl-stop-photo { position: relative; width: 128px; aspect-ratio: 4 / 3; }
 .cl-stop-tile { position: absolute; inset: 0; }
 .cl-stop-tile .cl-tile-name { display: none; }
-.cl-stop-floor { margin: 0; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cl-teal-press); }
+.cl-stop-floor { margin: 0; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cl-accent-press); }
 .cl-stop-name { margin: 2px 0 4px; font-family: var(--font-display); font-weight: 600; font-size: 1.375rem; line-height: 1.15; color: var(--cl-ink); text-wrap: balance; }
 .cl-stop-text-p { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--cl-ink-soft); }
 @media (min-width: 700px) {
   .cl-stops { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
   .cl-stop { grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding: 0; border-top: 0; }
   .cl-stop-photo { width: 100%; aspect-ratio: 3 / 2; }
-  .cl-stop-text { padding: 20px 22px; background: #fff; border: 1px solid var(--cl-rule); border-top: 3px solid var(--cl-teal); align-self: start; }
+  .cl-stop-text { padding: 20px 22px; background: #fff; border: 1px solid var(--cl-rule); border-top: 3px solid var(--cl-accent); align-self: start; }
 }
 @media (min-width: 1024px) { .cl-stops { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; } .cl-stop-photo { max-width: 100%; } }
 
@@ -668,14 +678,14 @@ body div.timeselect a:hover, body div.timeselect a.hover { background: var(--cl-
 
 /* /events: what each space is best for, under its name; the summer tag. */
 .cl-bestfor { margin: 4px 0 12px; max-width: 40ch; font-family: var(--font-display); font-size: 1.3125rem; line-height: 1.3; color: var(--cl-ink); }
-.cl-bestfor-label { display: block; margin-bottom: 2px; font-family: var(--font-text); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cl-teal-press); }
+.cl-bestfor-label { display: block; margin-bottom: 2px; font-family: var(--font-text); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cl-accent-press); }
 .cl-band-season { display: inline-block; margin-left: 10px; padding: 2px 8px; border: 1px solid var(--cl-ink-soft); font-family: var(--font-text); font-size: 0.75rem; font-weight: 400; line-height: 1.4; color: var(--cl-ink-soft); vertical-align: middle; }
 .cl-card-tile { aspect-ratio: 4 / 3; height: auto; margin-bottom: 16px; }
 /* 9 Nov: a flipped band keeps the wide column for its photos. */
 @media (min-width: 1024px) { .cl-band-flip { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr); } .cl-band-flip .cl-band-photos { order: 1; } }
 /* 9 Nov: phones, the three tickets named under the heading, each a jump to its card. */
 .cl-tpick { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 16px; }
-.cl-tpick-a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--cl-teal); color: var(--cl-teal-press); background: var(--cl-plaster); font-size: 0.875rem; text-decoration: none; }
+.cl-tpick-a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--cl-accent); color: var(--cl-accent-press); background: var(--cl-plaster); font-size: 0.875rem; text-decoration: none; }
 @media (min-width: 700px) { .cl-tpick { display: none; } }
 @media (max-width: 379px) { .cl-stop { grid-template-columns: 108px minmax(0, 1fr); column-gap: 12px; } .cl-stop-photo { width: 108px; } }
 /* 8 Nov (Roy's 9 Nov list): plain photos on /visit enlarge too. The Tile fills its Frame; the card title already names it. */
@@ -696,3 +706,859 @@ body div.timeselect a:hover, body div.timeselect a.hover { background: var(--cl-
 .cl-bar-call:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
 .cl-bar-in .cl-bar-action { padding-inline: 8px; text-align: center; line-height: 1.1; }
 @media (max-width: 379px) { .cl-bar-in .cl-bar-action { font-size: 1.125rem; } }
+
+/* ================================================================ 28 Nov 2026: the modern redesign, both pages
+   Same words, ids and tracking. What changes is the look: a warm light ground with a deep night green for the dark moments
+   (never black with gold), Manrope beside Cormorant, pill buttons in small capitals, soft rounded cards with depth, more air
+   between sections, a frosted top bar, a dark closing photo, and sections that ease in.
+
+   Contrast, WCAG formula: white on teal #8c6d46 5.0:1; white on night #1d1d1f 16.6:1; mint #d9c7a8 on night 11.9:1;
+   soft ink #4f4844 on plaster #f7f3ee 8.6:1. */
+
+:root {
+  --cl-plaster: #f7f3ee;
+  --cl-sand: #efe8e0;
+  --cl-night: #1d1d1f;
+  --cl-night-2: #2a2a2d;
+  --cl-accent-light: #d9c7a8;
+  --cl-ink: #171413;
+  --cl-ink-soft: #4f4844;
+  --cl-rule: #e2d9d1;
+  --r-card: 14px;
+  --r-photo: 10px;
+  --shadow-card: 0 1px 2px rgb(23 20 19 / 0.04), 0 12px 32px -12px rgb(23 20 19 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(23 20 19 / 0.05), 0 24px 48px -16px rgb(23 20 19 / 0.22);
+}
+html body[data-venue] { font-size: 1rem; line-height: 1.7; letter-spacing: 0.002em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+@media (min-width: 1024px) { .cl-wrap { width: min(1360px, 100% - 2 * var(--edge)); } }
+
+/* ---- buttons: pills in small capitals */
+.cl-btn {
+  min-height: 54px; padding: 0 30px; border-radius: 999px;
+  font-family: var(--font-text); font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.2;
+  box-shadow: 0 8px 24px -10px rgb(140 109 70 / 0.7);
+  transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out, transform 180ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .cl-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -12px rgb(140 109 70 / 0.85); } }
+.cl-btn-line { min-height: 54px; padding: 0 30px; border-width: 1px; font-size: 0.8125rem; box-shadow: none; }
+@media (hover: hover) and (pointer: fine) { .cl-btn-line:hover { box-shadow: 0 14px 28px -12px rgb(140 109 70 / 0.6); } }
+.cl-btn-glass { background: rgb(255 255 255 / 0.1); color: #fff; border: 1px solid rgb(255 255 255 / 0.55); box-shadow: none; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+@media (hover: hover) and (pointer: fine) { .cl-btn-glass:hover { background: #fff; color: var(--cl-ink); border-color: #fff; box-shadow: none; } }
+.cl-btn-glass:active { background: #fff; color: var(--cl-ink); }
+.cl-btn-night { background: #fff; color: var(--cl-night); box-shadow: none; }
+@media (hover: hover) and (pointer: fine) { .cl-btn-night:hover { background: var(--cl-accent-light); box-shadow: none; } }
+
+/* ---- type and sections */
+.cl-section { padding-block: 72px; }
+.cl-section-rule { padding-block: 72px; border-top: 0; }
+@media (min-width: 1024px) { .cl-section, .cl-section-rule { padding-block: 120px; } }
+.cl-h2 { margin-bottom: 20px; font-weight: 400; font-size: clamp(2.5rem, 1.75rem + 2.8vw, 4.5rem); line-height: 1; letter-spacing: -0.012em; }
+.cl-section .cl-h2::before, .cl-tickets .cl-h2::before { content: ""; display: block; width: 40px; height: 2px; margin-bottom: 22px; background: var(--cl-accent); }
+.cl-h3 { font-weight: 500; letter-spacing: -0.005em; }
+.cl-p { color: var(--cl-ink-soft); font-size: 1rem; }
+@media (min-width: 1024px) { .cl-p { font-size: 1.0625rem; } }
+.cl-lines li { padding-block: 16px; }
+
+/* ---- photos: rounded, a slow zoom on hover */
+.cl-tile, .cl-frame { border-radius: var(--r-photo); }
+.cl-tile img { transition: transform 900ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .cl-tile:hover img { transform: scale(1.05); } }
+.cl-tile-name { border-radius: 0 6px 0 0; }
+.cl-tile-more { border-radius: 8px 0 0 0; font-weight: 600; }
+
+/* ---- top bar: frosted */
+@media (min-width: 1024px) {
+  .cl-top { background: rgb(247 243 238 / 0.8); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); border-bottom-color: rgb(23 20 19 / 0.07); }
+  .cl-top-in { width: calc(100% - 2 * var(--edge)); height: 76px; }
+  .cl-top-logo .cl-logo { width: 156px; }
+  .cl-top-link { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; }
+  .cl-top-hours { font-size: 0.75rem; }
+  .cl-btn-top { min-height: 46px; padding: 0 24px; font-size: 0.75rem; }
+}
+
+/* ---- what to see: an editorial grid; the one stop with no photo is a night card */
+.cl-tour-introphoto { border-radius: var(--r-photo); }
+@media (min-width: 1024px) { .cl-tour-top { margin-bottom: 72px; } .cl-tour-introphoto { height: 360px; } .cl-tour-introphotos { gap: 12px; } .cl-tour-introphotos > :nth-child(2) { margin-top: 48px; } }
+.cl-stop { border-top-color: var(--cl-rule); }
+.cl-stop-photo .cl-stop-tile { border-radius: var(--r-photo); }
+.cl-stop-floor { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.16em; color: var(--cl-accent); }
+.cl-stop-name { margin: 6px 0 8px; font-weight: 500; font-size: 1.5rem; line-height: 1.1; }
+.cl-stop-text-p { font-size: 0.9375rem; line-height: 1.65; }
+@media (min-width: 700px) {
+  .cl-stops { gap: 56px 28px; }
+  .cl-stop { row-gap: 20px; }
+  .cl-stop-photo { aspect-ratio: 4 / 3; }
+  .cl-stop-name { font-size: 1.75rem; }
+  .cl-stop-text { padding: 32px 30px; background: linear-gradient(160deg, var(--cl-night-2) 0%, var(--cl-night) 75%); border: 0; border-radius: var(--r-card); box-shadow: var(--shadow-card); }
+  .cl-stop-text .cl-stop-floor { color: var(--cl-accent-light); }
+  .cl-stop-text .cl-stop-name { color: #fff; }
+  .cl-stop-text .cl-stop-text-p { color: rgb(255 255 255 / 0.82); }
+}
+@media (min-width: 1024px) { .cl-stops { gap: 72px 36px; } }
+.cl-under { margin-top: 56px; }
+
+/* ---- before you come: a dark band */
+#expect { background: var(--cl-night); color: #fff; }
+#expect .cl-h2 { color: #fff; }
+#expect .cl-h2::before { background: var(--cl-accent-light); }
+#expect .cl-lines { color: rgb(255 255 255 / 0.84); font-size: 1.0625rem; }
+#expect .cl-lines li { border-top-color: rgb(255 255 255 / 0.14); }
+#expect .cl-frame, #expect .cl-tile { background: var(--cl-night-2); }
+#expect .cl-expect-photo .cl-frame { box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.6); }
+@media (min-width: 1024px) { .cl-expect { align-items: center; } #expect .cl-expect-photo { position: static; } }
+
+/* ---- getting here, accessibility */
+.cl-address { font-weight: 400; letter-spacing: -0.01em; }
+.cl-here-photo { box-shadow: var(--shadow-lift); }
+.cl-access { margin-top: 56px; padding: 26px 28px 14px; border: 0; border-radius: var(--r-card); box-shadow: var(--shadow-card); }
+@media (min-width: 1024px) { .cl-access { padding: 32px 40px 20px; } }
+
+/* ---- more to do: cards on sand */
+#more { background: var(--cl-sand); }
+.cl-cards { gap: 40px; }
+.cl-card .cl-frame, .cl-card-tile { margin-bottom: 22px; }
+.cl-card .cl-h3 { font-size: 1.75rem; }
+@media (min-width: 700px) { .cl-cards { gap: 32px; } }
+
+/* ---- the closing photo: full width, dark, the words on it */
+.cl-vclose { min-height: min(86svh, 820px); place-items: end center; isolation: isolate; overflow: hidden; background: var(--cl-night); }
+.cl-vclose-photo { position: absolute; inset: 0; z-index: -2; aspect-ratio: auto; height: 100%; border-radius: 0; }
+.cl-vclose::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(16 16 18 / 0.88) 0%, rgb(16 16 18 / 0.35) 45%, rgb(16 16 18 / 0.1) 100%); }
+.cl-vclose-card { justify-items: center; gap: 22px; width: min(720px, 100% - 2 * var(--gutter)); margin: 0 0 56px; padding: 0; background: transparent; color: #fff; }
+.cl-vclose-line { font-weight: 400; font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem); line-height: 1.12; text-wrap: balance; }
+.cl-vclose-card .cl-btn { width: auto; }
+@media (min-width: 1024px) { .cl-vclose { min-height: min(92svh, 900px); } .cl-vclose-card { position: static; width: min(820px, 100% - 2 * var(--edge)); margin-bottom: 96px; padding: 0; } }
+
+/* ---- footer */
+.cl-footer { padding-block: 22px; border-top: 0; background: var(--cl-night); color: rgb(255 255 255 / 0.7); font-size: 0.8125rem; }
+.cl-footer .cl-link { color: rgb(255 255 255 / 0.85); }
+
+/* ---- phones and tablets: the sticky bar, in the same capitals */
+.cl-bar { background: var(--cl-night); box-shadow: 0 -10px 30px -12px rgb(0 0 0 / 0.35); }
+.cl-bar-in { gap: 8px; padding: 8px; }
+.cl-bar-call, .cl-bar-action { min-height: 50px; border-radius: 999px; font-family: var(--font-text); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.cl-bar-call { background: rgb(255 255 255 / 0.1); }
+.cl-bar-action { background: var(--cl-accent); }
+.cl-bar-call svg { width: 16px; height: 16px; }
+@media (max-width: 379px) { .cl-bar-in .cl-bar-action { font-size: 0.6875rem; } }
+@media (max-width: 1023px) { .cl-footer { padding-bottom: calc(22px + 66px + env(safe-area-inset-bottom)); } html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); } }
+
+/* ---- /events: the same language */
+.cl-ehero-h1 { letter-spacing: 0.005em; line-height: 0.98; }
+.cl-num b { font-weight: 300; }
+.cl-band { padding-block: 40px; border-top-color: var(--cl-rule); }
+@media (min-width: 1024px) { .cl-band { padding-block: 72px; } .cl-band-photos { gap: 12px; } }
+.cl-big { font-weight: 300; }
+.cl-bestfor-label, .cl-specs dt { font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.6875rem; color: var(--cl-accent); }
+.cl-band-season { border-radius: 999px; padding: 2px 10px; }
+.cl-panel-in { padding-block: 28px; }
+body .cl-ts #dynamic_lead_form .tripleseat-dlf-input { border-radius: 8px; }
+body .cl-ts #dynamic_lead_form .tripleseat-dlf-time-wrapper, body .cl-ts #dynamic_lead_form .tripleseat-dlf-time-wrapper .tripleseat-dlf-input { border-radius: 8px; }
+body .cl-ts #dynamic_lead_form .tripleseat-dlf-submit { border-radius: 999px; font-family: var(--font-text); font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.cl-ts-lead { font-weight: 500; font-size: 1.625rem; }
+
+/* ---- lightbox */
+.cl-lb { background: rgb(16 16 18 / 0.96); }
+.cl-lb-fig img { border-radius: 6px; }
+.cl-lb-btn { border-radius: 50%; }
+
+/* ---- sections ease in (reveal.tsx marks only what starts below the first screen) */
+[data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 900ms var(--ease-out) var(--reveal-delay, 0ms), transform 900ms var(--ease-out) var(--reveal-delay, 0ms); }
+[data-reveal][data-in] { opacity: 1; transform: none; }
+.cl-tcard[data-reveal][data-in] { transition: opacity 900ms var(--ease-out) var(--reveal-delay, 0ms), transform 900ms var(--ease-out) var(--reveal-delay, 0ms), box-shadow 300ms var(--ease-out), translate 300ms var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-btn, .cl-tcard, .cl-tile img { transition: none; }
+  .cl-btn:hover { transform: none; } .cl-tcard:hover { translate: none; }
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* ================================================================ 28 Nov 2026: With your ticket, rebuilt
+   One card per ticket in four rows (head, what you get, not included, foot), lined up across the cards by subgrid so the
+   lists and buttons sit level. An icon per ticket and per line; the times in their own box; what is not included in a
+   quiet panel. The night card keeps its deep green. */
+.cl-tickets { padding-block: 72px 80px; background: var(--cl-sand); }
+@media (min-width: 1024px) { .cl-tickets { padding-block: 112px 128px; } .cl-tickets .cl-h2 { margin-bottom: 48px; } }
+.cl-icon { display: block; width: 20px; height: 20px; flex: none; }
+
+/* the phone jump row */
+.cl-tpick { gap: 8px; margin: 4px 0 24px; }
+.cl-tpick-a { gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 999px; background: #fff; color: var(--cl-ink); font-size: 0.8125rem; font-weight: 600; box-shadow: var(--shadow-card); }
+.cl-tpick-a .cl-icon { width: 18px; height: 18px; color: var(--cl-accent); }
+
+/* the grid */
+.cl-tcards { display: grid; gap: 20px; align-items: stretch; }
+.cl-tcard {
+  display: grid; grid-template-rows: auto auto auto 1fr; gap: 0;
+  padding: 28px 22px 24px; background: #fff; border: 0; border-radius: 18px; box-shadow: var(--shadow-card);
+  scroll-margin-top: 96px; transition: box-shadow 300ms var(--ease-out), translate 300ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .cl-tcard:hover { translate: 0 -4px; box-shadow: var(--shadow-lift); } }
+.cl-tcard > :nth-last-child(2) { margin-bottom: 0; }
+@media (min-width: 700px) and (max-width: 1023px) {
+  .cl-tcards-3 { grid-template-columns: 1fr 1fr; }
+  .cl-tcards-3 .cl-tcard:first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .cl-tcards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .cl-tcards-1 { max-width: 560px; }
+  .cl-tcard { grid-row: span 4; grid-template-rows: subgrid; padding: 36px 32px 32px; }
+}
+
+/* head: the badge, the name, the times */
+.cl-tcard-head { display: grid; align-content: start; gap: 0; }
+.cl-tcard-badge { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 20px; border-radius: 16px; background: #f1ebe1; color: var(--cl-accent); }
+.cl-tcard-badge .cl-icon { width: 26px; height: 26px; }
+.cl-tcard-h { margin: 0; font-weight: 500; font-size: 2rem; line-height: 1.05; letter-spacing: -0.005em; }
+.cl-tcard-when { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--cl-plaster); font-size: 0.8125rem; font-weight: 500; line-height: 1.5; color: var(--cl-ink); }
+.cl-tcard-when .cl-icon { width: 18px; height: 18px; margin-top: 1px; color: var(--cl-accent); }
+@media (min-width: 1024px) { .cl-tcard-h { font-size: 2.25rem; } }
+
+/* the two labels */
+.cl-tcard-label { margin: 0 0 14px; padding: 0; border: 0; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cl-accent); }
+
+/* what you get: an icon tile per line */
+.cl-tcard-gets { padding-top: 26px; }
+.cl-tcard-list { margin: 0; padding: 0; list-style: none; }
+.cl-tcard-list li { padding: 0; }
+.cl-tcard-list li::before { content: none !important; }
+.cl-tcard-yes { display: grid; gap: 14px; font-size: 0.9375rem; line-height: 1.5; color: var(--cl-ink); }
+.cl-tcard-yes li { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; align-items: center; }
+.cl-tcard-ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #f1ebe1; color: var(--cl-accent); }
+.cl-tcard-ico .cl-icon { width: 18px; height: 18px; }
+
+/* not included: a quiet panel */
+.cl-tcard-not { align-self: start; margin-top: 24px; padding: 18px 18px 16px; border-radius: 14px; background: var(--cl-plaster); }
+.cl-tcard-not .cl-tcard-label { margin-bottom: 10px; color: var(--cl-ink-soft); }
+.cl-tcard-no { display: grid; gap: 8px; font-size: 0.8125rem; line-height: 1.5; color: var(--cl-ink-soft); }
+.cl-tcard-no li { display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 10px; align-items: start; }
+.cl-tcard-no .cl-icon { width: 14px; height: 14px; margin-top: 3px; color: #a0928b; }
+
+/* foot: the note, the button, always at the bottom */
+.cl-tcard-foot { display: flex; flex-direction: column; justify-content: flex-end; gap: 18px; margin-top: 22px; }
+.cl-tcard-note { display: flex; gap: 10px; align-items: flex-start; margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--cl-ink-soft); }
+.cl-tcard-note .cl-icon { width: 16px; height: 16px; margin-top: 2px; color: var(--cl-ink-soft); }
+.cl-tcard-btn { width: 100%; margin-top: 0; }
+
+/* the night card */
+.cl-tcard-night { background: linear-gradient(165deg, var(--cl-night-2) 0%, var(--cl-night) 70%); color: #fff; }
+.cl-tcard-night .cl-tcard-badge, .cl-tcard-night .cl-tcard-ico { background: rgb(217 199 168 / 0.12); color: var(--cl-accent-light); }
+.cl-tcard-night .cl-tcard-h, .cl-tcard-night .cl-tcard-yes, .cl-tcard-night .cl-tcard-when { color: #fff; }
+.cl-tcard-night .cl-tcard-when, .cl-tcard-night .cl-tcard-not { background: rgb(255 255 255 / 0.06); }
+.cl-tcard-night .cl-tcard-when .cl-icon, .cl-tcard-night .cl-tcard-label { color: var(--cl-accent-light); }
+.cl-tcard-night .cl-tcard-not .cl-tcard-label, .cl-tcard-night .cl-tcard-no, .cl-tcard-night .cl-tcard-no li, .cl-tcard-night .cl-tcard-note, .cl-tcard-night .cl-tcard-note .cl-icon { color: rgb(255 255 255 / 0.78); }
+.cl-tcard-night .cl-tcard-no .cl-icon { color: rgb(255 255 255 / 0.5); }
+.cl-tcard[data-reveal][data-in] { transition: opacity 900ms var(--ease-out) var(--reveal-delay, 0ms), transform 900ms var(--ease-out) var(--reveal-delay, 0ms), box-shadow 300ms var(--ease-out), translate 300ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .cl-tcard { transition: none; } .cl-tcard:hover { translate: none; } }
+/* Phones: the three jumps in one row that scrolls sideways inside itself, edge to edge. */
+.cl-tpick { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 14px; scrollbar-width: none; }
+.cl-tpick::-webkit-scrollbar { display: none; }
+.cl-tpick-a { flex: none; white-space: nowrap; }
+
+/* ================================================================ 28 Nov 2026: What to see as a photo rail
+   The stops in walking order on one rail that scrolls sideways, each a tall photo with its number, floor and name on it and
+   its paragraph under it. The rail starts on the page's edge and runs out past the window on the right. */
+.cl-tour { overflow: clip; }
+.cl-tour-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 36px; }
+.cl-tour-intro { max-width: 640px; }
+.cl-tour-intro .cl-p:last-child { margin-bottom: 0; }
+@media (min-width: 1024px) { .cl-tour-head { margin-bottom: 56px; } }
+
+.cl-railnav { display: none; gap: 10px; flex: none; }
+@media (min-width: 700px) { .cl-railnav { display: flex; } }
+.cl-railnav-btn { display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border: 1px solid rgb(23 20 19 / 0.18); border-radius: 50%; background: transparent; color: var(--cl-ink); cursor: pointer; transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out, opacity 180ms ease-out; }
+.cl-railnav-btn .cl-icon { width: 20px; height: 20px; }
+.cl-railnav-prev { rotate: 180deg; }
+@media (hover: hover) and (pointer: fine) { .cl-railnav-btn:not(:disabled):hover { background: var(--cl-accent); border-color: var(--cl-accent); color: #fff; } }
+.cl-railnav-btn:disabled { opacity: 0.3; cursor: default; }
+
+.cl-rail {
+  --rail-edge: var(--gutter);
+  display: flex; gap: 14px; margin: 0; padding: 0 var(--rail-edge) 8px; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--rail-edge); scrollbar-width: none;
+}
+.cl-rail::-webkit-scrollbar { display: none; }
+@media (min-width: 1024px) { .cl-rail { --rail-edge: max(var(--edge), (100% - 1360px) / 2); gap: 22px; } }
+
+.cl-slide { flex: 0 0 min(78vw, 320px); scroll-snap-align: start; }
+@media (min-width: 1024px) { .cl-slide { flex-basis: clamp(300px, 24vw, 380px); } }
+.cl-slide-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 16px; background: var(--cl-sand); }
+.cl-slide-tile { position: absolute; inset: 0; border-radius: 0; }
+.cl-slide .cl-tile-name { display: none; }
+.cl-slide-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgb(16 16 18 / 0.86) 0%, rgb(16 16 18 / 0.45) 30%, rgb(16 16 18 / 0) 55%); }
+.cl-slide-plain .cl-slide-photo::after { content: none; }
+.cl-slide .cl-tile-more { top: 14px; right: 14px; bottom: auto; z-index: 2; padding: 4px 12px; border-radius: 999px; background: rgb(16 16 18 / 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 0.75rem; }
+.cl-slide-cap { position: absolute; inset: auto 0 0 0; z-index: 2; padding: 22px 22px 20px; pointer-events: none; color: #fff; }
+.cl-slide-num { display: block; margin-bottom: 6px; font-family: var(--font-display); font-style: italic; font-size: 1.125rem; line-height: 1; color: var(--cl-accent-light); }
+.cl-slide-cap .cl-stop-floor { color: rgb(255 255 255 / 0.78); }
+.cl-slide-cap .cl-stop-name { margin: 4px 0 0; color: #fff; font-size: 1.75rem; line-height: 1.05; }
+.cl-slide > .cl-stop-text-p { margin: 16px 4px 0; font-size: 0.9375rem; line-height: 1.6; color: var(--cl-ink-soft); }
+.cl-slide-text .cl-slide-photo { background: radial-gradient(120% 80% at 50% 0%, var(--cl-night-2) 0%, var(--cl-night) 70%); }
+.cl-slide-text .cl-slide-photo::after { content: none; }
+.cl-slide-text .cl-slide-photo::before {
+  content: ""; position: absolute; left: 50%; top: 22%; width: 38%; aspect-ratio: 3 / 4; translate: -50% 0;
+  border: 1px solid rgb(217 199 168 / 0.35); border-radius: 999px 999px 4px 4px;
+}
+@media (hover: hover) and (pointer: fine) { .cl-slide .cl-tile:hover img { transform: scale(1.06); } }
+.cl-tour .cl-under { margin-top: 48px; justify-content: flex-start; }
+
+/* ================================================================ 28 Nov 2026: Casa Loma's own icons on the ticket cards
+   The badge is a Gothic arch window, double ruled; the lines' icons stand bare, drawn fine like an engraving, in teal;
+   a ruled divider with a small lozenge sits between the times and what you get. */
+.cl-arch { position: relative; display: grid; place-items: center; width: 56px; height: 68px; color: var(--cl-accent); }
+.cl-arch-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cl-arch-fill { fill: #f1ebe1; stroke: rgb(140 109 70 / 0.55); stroke-width: 1; }
+.cl-arch-line { stroke: rgb(140 109 70 / 0.35); stroke-width: 0.75; }
+.cl-arch .cl-icon { position: relative; width: 28px; height: 28px; margin-top: 10px; }
+.cl-tcard-badge { width: 56px; height: 68px; margin-bottom: 22px; border-radius: 0; background: none; }
+.cl-tcard-badge .cl-icon { width: 28px; height: 28px; }
+.cl-tcard-night .cl-tcard-badge { background: none; color: var(--cl-accent-light); }
+.cl-tcard-night .cl-arch-fill { fill: rgb(217 199 168 / 0.08); stroke: rgb(217 199 168 / 0.5); }
+.cl-tcard-night .cl-arch-line { stroke: rgb(217 199 168 / 0.3); }
+
+.cl-tcard-when .cl-icon { width: 20px; height: 20px; margin-top: 0; }
+
+/* the divider: a hairline with a lozenge in the middle */
+.cl-tcard-gets { position: relative; padding-top: 44px; }
+.cl-tcard-gets::before { content: ""; position: absolute; top: 20px; left: 0; right: 0; height: 1px; background: linear-gradient(to right, transparent, var(--cl-rule) 18%, var(--cl-rule) 82%, transparent); }
+.cl-tcard-gets::after { content: ""; position: absolute; top: 16.5px; left: 50%; width: 8px; height: 8px; translate: -50% 0; rotate: 45deg; border: 1px solid var(--cl-accent); background: #fff; }
+.cl-tcard-night .cl-tcard-gets::before { background: linear-gradient(to right, transparent, rgb(255 255 255 / 0.16) 18%, rgb(255 255 255 / 0.16) 82%, transparent); }
+.cl-tcard-night .cl-tcard-gets::after { border-color: var(--cl-accent-light); background: var(--cl-night); }
+
+/* the lines: the icon bare, larger, fine */
+.cl-tcard-yes { gap: 16px; }
+.cl-tcard-yes li { grid-template-columns: 32px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+.cl-tcard-ico { width: 32px; height: 32px; border-radius: 0; background: none; color: var(--cl-accent); }
+.cl-tcard-ico .cl-icon { width: 30px; height: 30px; }
+.cl-tcard-yes li > span:last-child { padding-top: 4px; }
+.cl-tcard-night .cl-tcard-ico { background: none; color: var(--cl-accent-light); }
+
+/* the phone jumps and the foot's lozenge */
+.cl-tpick-a .cl-icon { width: 20px; height: 20px; }
+.cl-tcard-note .cl-icon { width: 18px; height: 18px; margin-top: 0; color: var(--cl-accent); }
+.cl-tcard-night .cl-tcard-note .cl-icon { color: var(--cl-accent-light); }
+.cl-tcard-badge, .cl-arch { width: 60px; height: 74px; }
+.cl-tcard-badge .cl-icon, .cl-arch .cl-icon { width: 34px; height: 34px; margin-top: 12px; }
+.cl-slide-emblem { position: absolute; left: 50%; top: calc(22% + 14%); width: 22%; height: auto; aspect-ratio: 1; translate: -50% 0; color: var(--cl-accent-light); stroke-width: 1; opacity: 0.85; }
+
+/* ================================================================ 28 Nov 2026: With your ticket in one screen
+   The badge beside the name, the times as one line, what you get tighter, Not included closed until asked, General
+   Admission a little wider so its lines wrap less. Fits 1440 x 900 and 1280 x 800 with the top bar over it. */
+@media (min-width: 1024px) {
+  .cl-tickets { padding-block: 56px 64px; }
+  .cl-tickets .cl-h2 { margin-bottom: 28px; font-size: clamp(2.5rem, 1.6rem + 2vw, 3.5rem); }
+  .cl-tickets .cl-h2::before { margin-bottom: 14px; }
+  .cl-tcards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .cl-tcard { padding: 26px 28px 24px; }
+}
+@media (min-width: 1024px) and (max-height: 820px) {
+  .cl-tickets { padding-block: 40px 48px; }
+  .cl-tickets .cl-h2 { margin-bottom: 20px; }
+}
+
+/* head: the arch at the left, name and times beside it */
+.cl-tcard-head { grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; }
+.cl-tcard-head .cl-tcard-badge { grid-row: 1 / 3; margin: 0; }
+.cl-tcard-badge, .cl-tcard-badge.cl-arch { width: 48px; height: 59px; }
+.cl-tcard-badge .cl-icon, .cl-tcard-badge.cl-arch .cl-icon { width: 26px; height: 26px; margin-top: 9px; }
+.cl-tcard-h { align-self: end; font-size: 1.75rem; }
+@media (min-width: 1024px) { .cl-tcard-h { font-size: 1.875rem; } }
+.cl-tcard-when { align-self: start; gap: 7px; margin: 4px 0 0; padding: 0; background: none; font-size: 0.75rem; font-weight: 500; line-height: 1.45; color: var(--cl-ink-soft); }
+.cl-tcard-when .cl-icon { width: 15px; height: 15px; margin-top: 1px; }
+.cl-tcard-night .cl-tcard-when { background: none; color: rgb(255 255 255 / 0.8); }
+
+/* what you get, tighter */
+.cl-tcard-gets { padding-top: 34px; }
+.cl-tcard-gets::before { top: 15px; }
+.cl-tcard-gets::after { top: 11.5px; }
+.cl-tcard-label { margin-bottom: 12px; }
+.cl-tcard-yes { gap: 10px; font-size: 0.875rem; line-height: 1.45; }
+.cl-tcard-yes li { grid-template-columns: 26px minmax(0, 1fr); column-gap: 12px; }
+.cl-tcard-ico, .cl-tcard-ico .cl-icon { width: 26px; height: 26px; }
+.cl-tcard-yes li > span:last-child { padding-top: 2px; }
+
+/* not included: closed, one quiet row that opens */
+.cl-tcard-not { margin-top: 18px; padding: 0; border-radius: 12px; }
+.cl-tcard-not-sum { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin: 0; padding: 0 16px; cursor: pointer; list-style: none; color: var(--cl-ink-soft); }
+.cl-tcard-not-sum::-webkit-details-marker { display: none; }
+.cl-tcard-not-sum::after { content: ""; width: 7px; height: 7px; border-right: 1.25px solid currentColor; border-bottom: 1.25px solid currentColor; rotate: 45deg; translate: 0 -2px; transition: rotate 200ms var(--ease-out), translate 200ms var(--ease-out); }
+.cl-tcard-not[open] .cl-tcard-not-sum::after { rotate: 225deg; translate: 0 2px; }
+.cl-tcard-not .cl-tcard-no { padding: 0 16px 14px; }
+@media (hover: hover) and (pointer: fine) { .cl-tcard-not-sum:hover { color: var(--cl-ink); } .cl-tcard-night .cl-tcard-not-sum:hover { color: #fff; } }
+.cl-tcard-not-sum:focus-visible { outline-offset: -3px; border-radius: 12px; }
+
+/* foot */
+.cl-tcard-foot { gap: 14px; margin-top: 18px; }
+.cl-tcard-note { font-size: 0.75rem; }
+.cl-tcard-btn { min-height: 50px; }
+@media (prefers-reduced-motion: reduce) { .cl-tcard-not-sum::after { transition: none; } }
+@media (min-width: 1024px) and (max-height: 820px) {
+  .cl-tickets { padding-block: 28px 36px; }
+  .cl-tickets .cl-h2 { margin-bottom: 16px; font-size: 2.5rem; }
+  .cl-tickets .cl-h2::before { display: none; }
+  .cl-tcard { padding: 22px 24px 20px; }
+  .cl-tcard-gets { padding-top: 28px; }
+  .cl-tcard-gets::before { top: 12px; }
+  .cl-tcard-gets::after { top: 8.5px; }
+  .cl-tcard-yes { gap: 8px; }
+  .cl-tcard-not { margin-top: 14px; }
+  .cl-tcard-foot { gap: 12px; margin-top: 14px; }
+}
+
+/* ================================================================ 28 Nov 2026: What to see as a marquee
+   One endless row of tall photos drifting left, about 7 s a card. It keeps moving under the pointer; hover lifts the stop's paragraph
+   onto its photo; the pause button stops it for good. Under reduced motion it stands still and scrolls sideways by hand. */
+.cl-tour { padding-bottom: 72px; }
+@media (min-width: 1024px) { .cl-tour { padding-block: 104px 96px; } }
+.cl-tour-head { align-items: flex-end; margin-bottom: 40px; }
+
+.cl-marquee-toggle { display: grid; place-items: center; flex: none; width: 52px; height: 52px; padding: 0; border: 1px solid rgb(23 20 19 / 0.18); border-radius: 50%; background: transparent; color: var(--cl-ink); cursor: pointer; transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out; }
+.cl-marquee-toggle .cl-icon { width: 18px; height: 18px; stroke-width: 1.6; }
+@media (hover: hover) and (pointer: fine) { .cl-marquee-toggle:hover { background: var(--cl-accent); border-color: var(--cl-accent); color: #fff; } }
+
+.cl-marquee {
+  --gap: 16px; --dur: calc(var(--n, 14) * 7s);
+  overflow: hidden; padding-block: 4px 8px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+@media (min-width: 1024px) { .cl-marquee { --gap: 22px; } }
+.cl-marquee-track { display: flex; width: max-content; animation: cl-marquee var(--dur) linear infinite; will-change: transform; }
+@keyframes cl-marquee { to { transform: translateX(-50%); } }
+.cl-marquee:hover .cl-marquee-track, .cl-marquee:focus-within .cl-marquee-track, .cl-marquee[data-paused] .cl-marquee-track { animation-play-state: paused; }
+.cl-marquee-set { display: flex; gap: var(--gap); margin: 0; padding: 0 var(--gap) 0 0; list-style: none; }
+
+/* the cards: tall photos, everything on the photo */
+.cl-marquee .cl-slide { flex: 0 0 auto; width: clamp(236px, 64vw, 300px); }
+@media (min-width: 1024px) { .cl-marquee .cl-slide { width: clamp(280px, 22vw, 340px); } }
+.cl-marquee .cl-slide-photo { aspect-ratio: 3 / 4; border-radius: 18px; }
+.cl-marquee .cl-slide-photo::after { background: linear-gradient(to top, rgb(16 16 18 / 0.9) 0%, rgb(16 16 18 / 0.5) 32%, rgb(16 16 18 / 0) 58%); transition: background-color 400ms var(--ease-out); }
+.cl-marquee .cl-slide-cap { padding: 22px 22px 20px; }
+.cl-marquee .cl-stop-name { margin: 4px 0 0; font-family: var(--font-display); font-weight: 500; font-size: 1.75rem; line-height: 1.05; color: #fff; text-wrap: balance; }
+.cl-slide-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 450ms var(--ease-out); }
+.cl-slide-more-p { min-height: 0; margin: 0; overflow: hidden; font-size: 0.8125rem; line-height: 1.55; color: rgb(255 255 255 / 0.88); opacity: 0; transition: opacity 300ms ease-out, margin 450ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .cl-slide:hover .cl-slide-more, .cl-slide:focus-within .cl-slide-more { grid-template-rows: 1fr; }
+  .cl-slide:hover .cl-slide-more-p, .cl-slide:focus-within .cl-slide-more-p { margin-top: 10px; opacity: 1; transition-delay: 0ms, 0ms; }
+  .cl-marquee .cl-slide:hover .cl-slide-photo::after { background-color: rgb(16 16 18 / 0.35); }
+}
+/* the stop with no photo: its paragraph always shows (there is no photo to open) */
+.cl-marquee .cl-slide-text .cl-slide-more { grid-template-rows: 1fr; }
+.cl-marquee .cl-slide-text .cl-slide-more-p { margin-top: 10px; opacity: 1; }
+.cl-marquee .cl-slide-text .cl-slide-emblem { top: 16%; }
+.cl-marquee .cl-slide-text .cl-slide-photo::before { top: 9%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-marquee { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; padding-inline: var(--gutter); }
+  .cl-marquee::-webkit-scrollbar { display: none; }
+  .cl-marquee-track { animation: none; }
+  .cl-marquee-copy, .cl-marquee-toggle { display: none; }
+  .cl-marquee .cl-slide { scroll-snap-align: start; }
+  .cl-slide-more, .cl-slide-more-p, .cl-marquee .cl-slide-photo::after { transition: none; }
+}
+
+/* ================================================================ 28 Nov 2026: more castle in the ticket cards, square everywhere
+   Each card opens with a photo in a four-centred (Tudor) arch, the castle's own window shape, with the ticket's arch badge
+   standing on its sill; a fine inner frame lines the card like a panel; the divider carries a Gothic quatrefoil. No rounded
+   corners anywhere on the page: square cards, photos, panels and buttons. Only the arches are curved. */
+[data-venue] *, [data-venue] *::before, [data-venue] *::after { border-radius: 0 !important; }
+[data-venue] input[type="radio"] { border-radius: 50% !important; }
+.cl-slide-text .cl-slide-photo::before { border-radius: 999px 999px 0 0 !important; }
+
+/* the panel frame */
+.cl-tcard { position: relative; }
+.cl-tcard::before { content: ""; position: absolute; inset: 7px; z-index: 0; border: 1px solid rgb(140 109 70 / 0.16); pointer-events: none; }
+.cl-tcard-night::before { border-color: rgb(217 199 168 / 0.18); }
+.cl-tcard > * { position: relative; z-index: 1; }
+
+/* the arch window, and the badge on its sill */
+.cl-tcard-window {
+  position: relative; grid-column: 1 / -1; height: clamp(96px, 13vh, 150px); margin-bottom: 0; overflow: hidden; background: var(--cl-sand);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V30C0 22 7 17 20 15L180 3C192 1.6 196 0 200 0s8 1.6 20 3l160 12c13 2 20 7 20 15v70z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V30C0 22 7 17 20 15L180 3C192 1.6 196 0 200 0s8 1.6 20 3l160 12c13 2 20 7 20 15v70z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.cl-tcard-window img { object-fit: cover; transition: transform 1200ms var(--ease-out); }
+.cl-tcard-ga .cl-tcard-window img { object-position: 50% 30%; }
+.cl-tcard-holiday .cl-tcard-window img { object-position: 50% 30%; }
+.cl-tcard-lights .cl-tcard-window img { object-position: 50% 58%; }
+@media (hover: hover) and (pointer: fine) { .cl-tcard:hover .cl-tcard-window img { transform: scale(1.05); } }
+.cl-tcard-head:has(.cl-tcard-window) .cl-tcard-badge { grid-row: 2 / 4; align-self: start; margin-top: -26px; }
+.cl-tcard-head:has(.cl-tcard-window) .cl-tcard-h { grid-row: 2; margin-top: 12px; }
+.cl-tcard-head:has(.cl-tcard-window) .cl-tcard-when { grid-row: 3; }
+.cl-tcard-badge .cl-arch-fill { fill: #fff; }
+.cl-tcard-night .cl-tcard-badge .cl-arch-fill { fill: var(--cl-night-2); }
+
+/* the quatrefoil on the divider */
+.cl-tcard-gets::after {
+  width: 18px; height: 18px; top: 7px; rotate: none; border: 0; background: no-repeat center / contain
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 5A3 3 0 1 1 11 5A3 3 0 1 1 11 11A3 3 0 1 1 5 11A3 3 0 1 1 5 5Z' fill='%23fff' stroke='%238c6d46' stroke-width='.9'/%3E%3Cpath d='M8 6.6 9.4 8 8 9.4 6.6 8z' fill='%238c6d46'/%3E%3C/svg%3E");
+}
+.cl-tcard-night .cl-tcard-gets::after {
+  background-color: transparent; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 5A3 3 0 1 1 11 5A3 3 0 1 1 11 11A3 3 0 1 1 5 11A3 3 0 1 1 5 5Z' fill='%23232326' stroke='%23d9c7a8' stroke-width='.9'/%3E%3Cpath d='M8 6.6 9.4 8 8 9.4 6.6 8z' fill='%23d9c7a8'/%3E%3C/svg%3E");
+}
+@media (min-width: 1024px) and (max-height: 820px) { .cl-tcard-gets::after { top: 3px; } }
+
+/* square buttons read as stone: a touch more weight in the letters */
+.cl-btn { letter-spacing: 0.18em; }
+@media (prefers-reduced-motion: reduce) { .cl-tcard-window img { transition: none; } .cl-tcard:hover .cl-tcard-window img { transform: none; } }
+/* the window costs height: the section gives back its padding so the three cards still fit one screen */
+.cl-tcard-window { height: clamp(84px, 10.5vh, 130px); }
+@media (min-width: 1024px) {
+  .cl-tickets { padding-block: 36px 40px; }
+  .cl-tickets .cl-h2 { margin-bottom: 20px; }
+  .cl-tickets .cl-h2::before { display: none; }
+  .cl-tcard { padding-top: 22px; }
+}
+@media (min-width: 1024px) and (max-height: 820px) { .cl-tickets { padding-block: 24px 28px; } .cl-tcard-window { height: 76px; } }
+@media (min-width: 1024px) and (max-height: 820px) {
+  .cl-tickets { padding-block: 18px 22px; }
+  .cl-tickets .cl-h2 { margin-bottom: 12px; font-size: 2.25rem; }
+  .cl-tcard-window { height: 62px; }
+  .cl-tcard { padding: 18px 22px 18px; }
+  .cl-tcard-h { font-size: 1.625rem; }
+}
+/* the arch window taller, so the photo reads: what is left of one screen goes to it */
+.cl-tcard-window { height: clamp(120px, 16vh, 170px); }
+@media (max-width: 1023px) { .cl-tcard-window { height: clamp(150px, 44vw, 220px); } }
+@media (min-width: 1024px) and (max-height: 820px) { .cl-tcard-window { height: 104px; } }
+
+/* ================================================================ 28 Nov 2026: no eyebrows, no dashes
+   The small tracked capitals above and inside things are gone, and so is the short rule over every heading: labels read as
+   ordinary words, set in the serif or the text face at their own size. Buttons keep their capitals. */
+.cl-section .cl-h2::before, .cl-tickets .cl-h2::before, .cl-h2::before { content: none !important; display: none !important; }
+
+/* the first screen: the line under the heading, as a sentence */
+.cl-vhero-proof { display: block; margin: 0 0 12px; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 1.375rem; letter-spacing: 0; text-transform: none; color: rgb(255 255 255 / 0.92); }
+.cl-vhero-proof::before { content: none; }
+@media (min-width: 1024px) { .cl-vhero-proof { margin-bottom: 14px; font-size: clamp(1.5rem, 1.7vw, 1.875rem); } }
+
+/* the ticket cards' two labels */
+.cl-tcard-label { font-family: var(--font-display); font-weight: 500; font-size: 1.1875rem; letter-spacing: 0; text-transform: none; color: var(--cl-ink); }
+.cl-tcard-not .cl-tcard-label, .cl-tcard-not-sum { font-size: 1.0625rem; color: var(--cl-ink-soft); }
+.cl-tcard-night .cl-tcard-label { color: #fff; }
+.cl-tcard-night .cl-tcard-not .cl-tcard-label, .cl-tcard-night .cl-tcard-not-sum { color: rgb(255 255 255 / 0.78); }
+.cl-tcard-gets .cl-tcard-label { margin-bottom: 10px; }
+
+/* the photo cards: the name, then the floor in plain words */
+.cl-slide-num { display: none; }
+.cl-stop-floor { margin: 4px 0 0; font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--cl-ink-soft); }
+.cl-slide-cap .cl-stop-floor { color: rgb(255 255 255 / 0.8); }
+.cl-marquee .cl-stop-name { margin-top: 0; }
+
+/* /events: what each space suits, and the specs */
+.cl-bestfor-label, .cl-specs dt { font-family: var(--font-text); font-weight: 500; font-size: 0.8125rem; letter-spacing: 0; text-transform: none; color: var(--cl-ink-soft); }
+@media (min-width: 1024px) { .cl-tcard-window { height: clamp(116px, 14.6vh, 164px); } }
+@media (min-width: 1024px) and (max-height: 820px) { .cl-tcard-window { height: 96px; } }
+
+/* ================================================================ 28 Nov 2026: damask on the walls
+   The castle's damask wallpaper (texture/damask-ink.jpg, turned on its side), at 5 percent, multiplied into the light
+   grounds only: never on the night band, the photos or the cards. It comes and goes in soft patches, not as an even
+   wallpaper; the patches swap sides from one section to the next. */
+.cl-tickets, main > .cl-section:not(#expect) { position: relative; isolation: isolate; }
+.cl-tickets::before, main > .cl-section:not(#expect)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("/venues/casaloma/texture/damask-ink.jpg") center top / 1100px auto repeat;
+  opacity: 0.04; mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 12% 28%, #000 0%, transparent 72%), radial-gradient(ellipse 50% 55% at 88% 78%, #000 0%, transparent 72%);
+          mask-image: radial-gradient(ellipse 55% 60% at 12% 28%, #000 0%, transparent 72%), radial-gradient(ellipse 50% 55% at 88% 78%, #000 0%, transparent 72%);
+}
+main > .cl-section:not(#expect):nth-of-type(even)::before {
+  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 86% 22%, #000 0%, transparent 72%), radial-gradient(ellipse 45% 55% at 18% 82%, #000 0%, transparent 72%);
+          mask-image: radial-gradient(ellipse 55% 60% at 86% 22%, #000 0%, transparent 72%), radial-gradient(ellipse 45% 55% at 18% 82%, #000 0%, transparent 72%);
+}
+@media (max-width: 1023px) { .cl-tickets::before, main > .cl-section:not(#expect)::before { background-size: 720px auto; } }
+/* 28 Nov 2026, second pass: the photo of the wallpaper was cream on cream, so 4 percent of it showed nothing. The tile is
+   now texture/damask-ink.jpg: grey, its light falloff taken out, the ornament dark on a light ground, so a small opacity
+   reads as a pattern. The patches are wider, with a solid core. */
+.cl-tickets::before, main > .cl-section:not(#expect)::before {
+  background-image: url("/venues/casaloma/texture/damask-ink.jpg");
+  opacity: var(--damask, 0.05);
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 10% 25%, #000 0%, #000 30%, transparent 75%), radial-gradient(ellipse 60% 70% at 92% 80%, #000 0%, #000 25%, transparent 75%);
+          mask-image: radial-gradient(ellipse 70% 75% at 10% 25%, #000 0%, #000 30%, transparent 75%), radial-gradient(ellipse 60% 70% at 92% 80%, #000 0%, #000 25%, transparent 75%);
+}
+main > .cl-section:not(#expect):nth-of-type(even)::before {
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 90% 20%, #000 0%, #000 30%, transparent 75%), radial-gradient(ellipse 60% 70% at 12% 85%, #000 0%, #000 25%, transparent 75%);
+          mask-image: radial-gradient(ellipse 70% 75% at 90% 20%, #000 0%, #000 30%, transparent 75%), radial-gradient(ellipse 60% 70% at 12% 85%, #000 0%, #000 25%, transparent 75%);
+}
+
+/* ================================================================ 28 Nov 2026: the ticket photos, edge to edge
+   The arch mask cut the photo into a tent and folded the corridor at its vanishing point; the photo also floated as a
+   strip inside the card's padding. Now it runs the card's full width at the top, square, as tall as the card's old top
+   padding allows; the arch badge sits beside the name again. Each photo is framed on its own subject. */
+.cl-tcard { --px: 22px; padding-inline: var(--px); padding-top: 0; }
+@media (min-width: 1024px) { .cl-tcard { --px: 28px; padding-top: 0; } }
+@media (min-width: 1024px) and (max-height: 820px) { .cl-tcard { --px: 22px; padding-top: 0; } }
+.cl-tcard-window {
+  -webkit-mask: none; mask: none;
+  margin: 0 calc(-1 * var(--px)) 20px; height: clamp(170px, 46vw, 230px);
+}
+@media (min-width: 1024px) { .cl-tcard-window { height: clamp(140px, 17.5vh, 190px); } }
+@media (min-width: 1024px) and (max-height: 820px) { .cl-tcard-window { height: 118px; margin-bottom: 16px; } }
+.cl-tcard-ga .cl-tcard-window img { object-position: 50% 18%; }
+.cl-tcard-holiday .cl-tcard-window img { object-position: 50% 64%; }
+.cl-tcard-lights .cl-tcard-window img { object-position: 50% 56%; }
+.cl-tcard-head:has(.cl-tcard-window) .cl-tcard-badge { grid-row: 2 / 4; align-self: center; margin-top: 0; }
+.cl-tcard-head:has(.cl-tcard-window) .cl-tcard-h { margin-top: 0; }
+/* the marquee keeps moving under the pointer (it stops only for keyboard focus and the pause button) */
+.cl-marquee:hover .cl-marquee-track { animation-play-state: running; }
+.cl-marquee:focus-within .cl-marquee-track, .cl-marquee[data-paused] .cl-marquee-track { animation-play-state: paused; }
+@media (min-width: 1024px) { .cl-tcard-window { height: clamp(132px, 16.6vh, 180px); } }
+@media (min-width: 1024px) and (max-height: 820px) { .cl-tcard-window { height: 112px; } }
+
+/* 28 Nov 2026: the photos taller, so they read. The card gives the room back: a tighter list, a closer divider and
+   foot, less air around the section. Still one screen at 1440 x 900 and 1280 x 800. */
+.cl-tcard-window { height: clamp(200px, 58vw, 280px); }
+@media (min-width: 1024px) {
+  .cl-tcard-window { height: clamp(200px, 26vh, 270px); margin-bottom: 16px; }
+  .cl-tickets { padding-block: 24px 28px; }
+  .cl-tickets .cl-h2 { margin-bottom: 14px; font-size: clamp(2.375rem, 1.6rem + 1.6vw, 3rem); }
+  .cl-tcard-gets { padding-top: 24px; }
+  .cl-tcard-gets::before { top: 10px; }
+  .cl-tcard-gets::after { top: 2px; }
+  .cl-tcard-gets .cl-tcard-label { margin-bottom: 8px; font-size: 1.0625rem; }
+  .cl-tcard-yes { gap: 6px; font-size: 0.8125rem; line-height: 1.4; }
+  .cl-tcard-yes li { grid-template-columns: 24px minmax(0, 1fr); column-gap: 11px; }
+  .cl-tcard-ico, .cl-tcard-ico .cl-icon { width: 24px; height: 24px; }
+  .cl-tcard-yes li > span:last-child { padding-top: 3px; }
+  .cl-tcard-not { margin-top: 14px; }
+  .cl-tcard-not-sum { min-height: 40px; }
+  .cl-tcard-foot { gap: 10px; margin-top: 12px; }
+  .cl-tcard { padding-bottom: 20px; }
+}
+@media (min-width: 1024px) and (max-height: 820px) {
+  .cl-tcard-window { height: 168px; margin-bottom: 14px; }
+  .cl-tickets { padding-block: 16px 20px; }
+  .cl-tickets .cl-h2 { margin-bottom: 10px; font-size: 2.25rem; }
+  .cl-tcard { padding-bottom: 16px; }
+}
+.cl-tcard-ga .cl-tcard-window img { object-position: 50% 40%; }
+
+/* ================================================================ 28 Nov 2026: the first screen's film
+   casaloma.ca's aerial film over the photo, under the wash; it fades in once it plays (hero-video.tsx). Its pause button
+   stands beside the arrow down, in the same square. */
+.cl-vhero-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1200ms var(--ease-out); pointer-events: none; }
+.cl-vhero-video[data-on] { opacity: 1; }
+.cl-vhero-pause { display: none; }
+@media (min-width: 1024px) {
+  .cl-vhero-pause {
+    position: absolute; right: calc(var(--edge) + 64px); bottom: clamp(48px, 7vh, 88px); z-index: 2;
+    display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 1px solid rgb(255 255 255 / 0.4); background: transparent; color: #fff; cursor: pointer;
+    transition: background-color 200ms ease-out, border-color 200ms ease-out;
+  }
+  .cl-vhero-pause .cl-icon { width: 18px; height: 18px; stroke-width: 1.6; }
+  .cl-vhero-pause:hover { background: rgb(255 255 255 / 0.12); border-color: #fff; }
+  .cl-vhero-pause:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .cl-vhero-video { display: none; } }
+/* the ticket photos come cut to the card's shape: centred, no per-card crop */
+.cl-tcard-window img, .cl-tcard-ga .cl-tcard-window img, .cl-tcard-holiday .cl-tcard-window img, .cl-tcard-lights .cl-tcard-window img { object-position: 50% 50%; }
+
+/* 28 Nov 2026: the damask only on What to see and Getting here; the other light sections stay plain. Getting here takes
+   the patches on the other sides, so the two never repeat each other. */
+.cl-tickets::before, main > .cl-section:not(#inside):not(#here)::before { content: none; }
+#here::before {
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 90% 20%, #000 0%, #000 30%, transparent 75%), radial-gradient(ellipse 60% 70% at 12% 85%, #000 0%, #000 25%, transparent 75%);
+          mask-image: radial-gradient(ellipse 70% 75% at 90% 20%, #000 0%, #000 30%, transparent 75%), radial-gradient(ellipse 60% 70% at 12% 85%, #000 0%, #000 25%, transparent 75%);
+}
+
+/* ================================================================ 28 Nov 2026: Sir Henry's portrait beside What to see
+   Hung like a painting: a fine double frame, square, his name under it in the serif. */
+.cl-tour-head { flex-wrap: wrap; }
+.cl-portrait { display: grid; justify-items: center; gap: 10px; margin: 0; }
+.cl-portrait-frame { display: block; width: 130px; padding: 7px; background: #fff; border: 1px solid rgb(23 20 19 / 0.14); box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px rgb(140 109 70 / 0.25), var(--shadow-card); }
+.cl-portrait-frame img { display: block; width: 100%; height: auto; }
+.cl-portrait-name { font-family: var(--font-display); font-style: italic; font-size: 1rem; line-height: 1.2; color: var(--cl-ink-soft); }
+@media (min-width: 1024px) {
+  .cl-tour-head { flex-wrap: nowrap; }
+  .cl-tour-intro { flex: 1 1 auto; }
+  .cl-portrait { margin-left: auto; }
+  .cl-portrait-frame { width: 200px; padding: 9px; }
+  .cl-portrait-name { font-size: 1.125rem; }
+}
+
+/* ================================================================ 28 Nov 2026: Before you come, the three notes
+   On the night band: the heading, then three columns, each under its arch badge in mint, hairlines between them. */
+.cl-before { padding-block: 72px; }
+@media (min-width: 1024px) { .cl-before { padding-block: 96px 104px; } }
+.cl-before .cl-h2 { margin-bottom: 40px; }
+.cl-before-notes { display: grid; gap: 32px; margin: 0; padding: 0; list-style: none; }
+.cl-before-note { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: start; }
+.cl-before-badge { width: 56px; height: 69px; color: var(--cl-accent-light); }
+.cl-before-badge .cl-arch-fill { fill: rgb(217 199 168 / 0.07); stroke: rgb(217 199 168 / 0.55); }
+.cl-before-badge .cl-arch-line { stroke: rgb(217 199 168 / 0.3); }
+.cl-before-badge .cl-icon { width: 30px; height: 30px; margin-top: 12px; }
+.cl-before-p { margin: 6px 0 0; font-size: 1.0625rem; line-height: 1.6; color: rgb(255 255 255 / 0.86); text-wrap: pretty; }
+@media (min-width: 1024px) {
+  .cl-before .cl-h2 { margin-bottom: 56px; }
+  .cl-before-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .cl-before-note { grid-template-columns: minmax(0, 1fr); row-gap: 24px; padding: 4px 40px 8px; border-left: 1px solid rgb(255 255 255 / 0.14); }
+  .cl-before-note:first-child { padding-left: 0; border-left: 0; }
+  .cl-before-note:last-child { padding-right: 0; }
+  .cl-before-badge { width: 68px; height: 84px; }
+  .cl-before-badge .cl-icon { width: 36px; height: 36px; margin-top: 14px; }
+  .cl-before-p { margin: 0; font-size: 1.125rem; }
+}
+
+/* ================================================================ 28 Nov 2026: More to do as castle panels
+   The ticket cards' language: a white panel with its fine inner frame, the photo the full width of its top, the name beside
+   its arch badge, the same lift on hover. */
+#more .cl-cards { gap: 20px; }
+@media (min-width: 1024px) { #more .cl-cards { gap: 24px; } }
+#more .cl-card { position: relative; display: flex; flex-direction: column; padding: 0 24px 26px; background: #fff; box-shadow: var(--shadow-card); transition: box-shadow 300ms var(--ease-out), translate 300ms var(--ease-out); }
+#more .cl-card::before { content: ""; position: absolute; inset: 7px; z-index: 0; border: 1px solid rgb(140 109 70 / 0.16); pointer-events: none; }
+#more .cl-card > * { position: relative; z-index: 1; }
+@media (hover: hover) and (pointer: fine) { #more .cl-card:hover { translate: 0 -4px; box-shadow: var(--shadow-lift); } }
+#more .cl-card .cl-frame { width: calc(100% + 48px); max-width: none; margin: 0 -24px 20px; }
+#more .cl-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+#more .cl-card-badge { flex: none; width: 44px; height: 54px; color: var(--cl-accent); }
+#more .cl-card-badge .cl-arch-fill { fill: #f1ebe1; }
+#more .cl-card-badge .cl-icon { width: 24px; height: 24px; margin-top: 8px; }
+#more .cl-card .cl-h3 { margin: 0; font-size: 1.75rem; }
+#more .cl-card .cl-p { margin-bottom: 8px; font-size: 0.9375rem; }
+#more .cl-card .cl-p:last-child { margin-bottom: 0; }
+@media (min-width: 1024px) { #more .cl-card { padding: 0 30px 30px; } #more .cl-card .cl-frame { width: calc(100% + 60px); margin: 0 -30px 22px; } }
+@media (prefers-reduced-motion: reduce) { #more .cl-card { transition: none; } #more .cl-card:hover { translate: none; } }
+
+/* ================================================================ 28 Nov 2026: the top bar, the buttons, the landings
+   The bar: 68 px of frosted plaster, the wordmark, the sections as calm words (the one in view underlined in teal), the
+   hours beside the watch, Buy Tickets. Buttons everywhere: flat and square, no glow, no lift; they only deepen on hover.
+   A jump lands just under the bar (scroll-padding = the bar plus a little air). */
+.cl-btn, .cl-btn-line, .cl-btn-glass, .cl-btn-night { box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+  .cl-btn:hover { transform: none; box-shadow: none; }
+  .cl-btn-line:hover { box-shadow: none; }
+}
+.cl-btn { min-height: 52px; padding: 0 28px; font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.14em; }
+.cl-tcard-btn { min-height: 50px; }
+
+@media (min-width: 1024px) {
+  html:has(.cl-top) { scroll-padding-top: 84px; }
+  .cl-top { background: rgb(247 243 238 / 0.86); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid rgb(23 20 19 / 0.08); }
+  .cl-top-in { position: relative; gap: 0; height: 68px; }
+  .cl-top-logo { margin-right: auto; }
+  .cl-top-logo .cl-logo { width: 146px; }
+  .cl-top-nav { position: absolute; left: 50%; translate: -50% 0; gap: 36px; margin: 0; }
+  .cl-top-link {
+    position: relative; min-height: 68px; padding: 0; border: 0;
+    font-family: var(--font-display); font-weight: 500; font-size: 1.125rem; letter-spacing: 0; color: var(--cl-ink-soft);
+    transition: color 160ms ease-out;
+  }
+  .cl-top-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 18px; height: 1px; background: var(--cl-accent); transform: scaleX(0); transform-origin: left; transition: transform 260ms var(--ease-out); }
+  .cl-top-link:hover { color: var(--cl-ink); border: 0; }
+  .cl-top-link:hover::after { transform: scaleX(1); }
+  .cl-top-link[aria-current] { color: var(--cl-ink); }
+  .cl-top-link[aria-current]::after { transform: scaleX(1); }
+  .cl-top-hours { display: flex; align-items: center; gap: 8px; margin: 0 24px 0 0; font-size: 0.8125rem; color: var(--cl-ink-soft); }
+  .cl-top-hours .cl-icon { width: 17px; height: 17px; color: var(--cl-accent); }
+  .cl-btn-top { min-height: 44px; padding: 0 24px; font-size: 0.75rem; letter-spacing: 0.14em; }
+}
+/* Not enough room for the hours beside a centred nav: they go first, the nav keeps its middle. */
+@media (min-width: 1024px) and (max-width: 1359px) { .cl-top-hours { display: none; } }
+@media (min-width: 1024px) and (max-width: 1179px) { .cl-top-nav { gap: 24px; } .cl-top-link { font-size: 1.0625rem; } }
+@media (prefers-reduced-motion: reduce) { .cl-top-link::after { transition: none; } }
+
+/* The card row and each card land whole: a little air above them under the bar. */
+#ticket-cards, .cl-tcard { scroll-margin-top: 4px; }
+
+/* ================================================================ 28 Nov 2026: Getting here
+   The address large, beside its pin, and a link to the map; the TTC and parking under their arch badges; the castle tall
+   beside them; Accessibility as a framed castle panel with its own badge. */
+.cl-here { align-items: stretch; }
+.cl-address { display: flex; align-items: flex-start; gap: 14px; margin: 8px 0 32px; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 1.05; }
+.cl-address-pin { width: 30px; height: 30px; flex: none; margin-top: 0.12em; color: var(--cl-accent); stroke-width: 1.3; }
+.cl-address-link { color: var(--cl-ink); text-decoration: underline; text-decoration-color: rgb(140 109 70 / 0.35); text-decoration-thickness: 1px; text-underline-offset: 0.16em; transition: text-decoration-color 200ms ease-out; }
+.cl-address-link:hover { text-decoration-color: var(--cl-accent); }
+.cl-ways { display: grid; gap: 22px; margin: 0; padding: 26px 0 0; list-style: none; border-top: 1px solid var(--cl-rule); }
+.cl-way { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 18px; align-items: start; }
+.cl-way-badge { width: 48px; height: 59px; color: var(--cl-accent); }
+.cl-way-badge .cl-arch-fill { fill: #fff; }
+.cl-way-badge .cl-icon { width: 26px; height: 26px; margin-top: 10px; }
+.cl-way-p { margin: 4px 0 0; font-size: 1rem; line-height: 1.65; color: var(--cl-ink-soft); max-width: 52ch; }
+.cl-here-photo { box-shadow: var(--shadow-lift); }
+@media (min-width: 1024px) {
+  .cl-here { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 80px; align-items: center; }
+  .cl-here-photo { aspect-ratio: 4 / 5 !important; max-height: 640px; }
+  .cl-way-p { font-size: 1.0625rem; }
+}
+
+/* Accessibility: the castle panel */
+.cl-access { position: relative; margin-top: 64px; padding: 26px 30px 18px; background: #fff; border: 0; box-shadow: var(--shadow-card); }
+.cl-access::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgb(140 109 70 / 0.16); pointer-events: none; }
+.cl-access > * { position: relative; }
+.cl-access-title { display: flex; align-items: center; gap: 16px; }
+.cl-access-badge { width: 44px; height: 54px; color: var(--cl-accent); }
+.cl-access-badge .cl-arch-fill { fill: #f1ebe1; }
+.cl-access-badge .cl-icon { width: 24px; height: 24px; margin-top: 8px; }
+.cl-access .cl-lines { margin-top: 18px; }
+.cl-access .cl-lines li { font-size: 0.9375rem; }
+@media (min-width: 1024px) { .cl-access { padding: 32px 44px 24px; } }
+
+/* ================================================================ 28 Nov 2026: the closing panel and the footer
+   The castle at dusk, darkened evenly; a fine white rule inset around it like a frame; in the middle the wordmark, the
+   page's heading in capitals, a quatrefoil, the hours beside the watch and Buy Tickets. The footer: the wordmark, the
+   address and Privacy on the night green. */
+.cl-close { min-height: min(92svh, 860px); place-items: center; }
+.cl-close::after { background: radial-gradient(ellipse 70% 60% at 50% 55%, rgb(16 16 18 / 0.62) 0%, rgb(16 16 18 / 0.42) 60%, rgb(16 16 18 / 0.3) 100%); }
+.cl-close-frame { position: absolute; inset: 20px; z-index: 0; border: 1px solid rgb(255 255 255 / 0.4); pointer-events: none; }
+.cl-close-frame::after { content: ""; position: absolute; inset: 6px; border: 1px solid rgb(255 255 255 / 0.16); }
+@media (min-width: 1024px) { .cl-close-frame { inset: 32px; } }
+.cl-close-card { position: relative; z-index: 1; display: grid; justify-items: center; gap: 0; width: min(760px, 100% - 2 * var(--gutter)); margin: 0; padding: 72px 0; text-align: center; }
+.cl-close-logo { width: clamp(150px, 12vw, 200px); margin-bottom: 26px; }
+.cl-close-h { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.75rem); line-height: 0.98; letter-spacing: 0.005em; text-transform: uppercase; text-wrap: balance; color: #fff; }
+.cl-close-orn {
+  display: block; width: 120px; height: 18px; margin: 26px 0 22px;
+  background:
+    no-repeat center / 18px 18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 5A3 3 0 1 1 11 5A3 3 0 1 1 11 11A3 3 0 1 1 5 11A3 3 0 1 1 5 5Z' fill='none' stroke='%23ffffff' stroke-width='.9'/%3E%3Cpath d='M8 6.6 9.4 8 8 9.4 6.6 8z' fill='%23ffffff'/%3E%3C/svg%3E"),
+    no-repeat left center / 46px 1px linear-gradient(to left, rgb(255 255 255 / 0.6), transparent),
+    no-repeat right center / 46px 1px linear-gradient(to right, rgb(255 255 255 / 0.6), transparent);
+}
+.cl-close-hours { display: flex; align-items: center; gap: 10px; margin: 0 0 30px; font-family: var(--font-text); font-size: 0.9375rem; font-weight: 500; line-height: 1.4; color: rgb(255 255 255 / 0.9); }
+.cl-close-hours .cl-icon { width: 18px; height: 18px; color: var(--cl-accent-light); }
+.cl-close-card .cl-btn { width: auto; min-width: 220px; }
+
+.cl-footer { padding-block: 28px; background: var(--cl-night); border-top: 1px solid rgb(255 255 255 / 0.08); }
+.cl-footer-in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.cl-footer-logo { width: 120px; opacity: 0.9; }
+.cl-footer-address { margin: 0; font-size: 0.8125rem; color: rgb(255 255 255 / 0.7); }
+.cl-footer-privacy { margin-left: auto; font-size: 0.8125rem; color: rgb(255 255 255 / 0.8); }
+@media (max-width: 1023px) { .cl-footer-privacy { margin-left: 0; } }
+
+/* ================================================================ 28 Nov 2026: antique brass and charcoal
+   The teal and the night green are gone (the user: cheap). Accent: antique brass #8c6d46 (white on it 4.8:1, fine for the
+   buttons; icons need 3:1). As small text on plaster it falls just short of 4.5:1, so text in the accent uses the deeper
+   brass #6f5535 (6.6:1). Dark grounds: charcoal #1d1d1f; on them, pale brass #d9c7a8. */
+.cl-btn-line { color: var(--cl-accent-press); border-color: var(--cl-accent); }
+@media (hover: hover) and (pointer: fine) { .cl-btn-line:hover { color: #fff; background: var(--cl-accent); } }
+
+/* The film stuttered: the hours pill and the glass button blurred the film behind them on every frame. Over the film they
+   are now a plain dark veil, no backdrop blur. */
+.cl-vhero .cl-vhero-hours, .cl-vhero .cl-btn-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(16 16 18 / 0.5); }
+@media (hover: hover) and (pointer: fine) { .cl-vhero .cl-btn-glass:hover { background: #fff; } }
+
+/* 28 Nov 2026: Sir Henry's portrait to the left of the heading and the intro (the reading order stays heading first); the
+   pause button keeps the far right. */
+.cl-portrait { order: -1; }
+@media (min-width: 1024px) {
+  .cl-tour-head { align-items: center; justify-content: flex-start; column-gap: 48px; }
+  .cl-portrait { margin-left: 0; }
+  .cl-tour-intro { flex: 0 1 640px; }
+  .cl-marquee-toggle { margin-left: auto; align-self: flex-end; }
+}
+
+/* 28 Nov 2026: Before you come centred: the heading, each badge and its note on the column's axis. */
+.cl-before .cl-h2 { text-align: center; }
+.cl-before-note { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: 18px; text-align: center; }
+.cl-before-p { max-width: 34ch; margin-inline: auto; }
+@media (min-width: 1024px) {
+  .cl-before-note, .cl-before-note:first-child, .cl-before-note:last-child { padding-inline: 40px; }
+}
+
+/* 28 Nov 2026: the three More cards centred: the badge above the name, the lines centred under it. */
+#more .cl-card { text-align: center; }
+#more .cl-card-head { flex-direction: column; justify-content: center; gap: 12px; margin-bottom: 14px; }
+#more .cl-card .cl-p { max-width: 38ch; margin-inline: auto; }
+
+/* 28 Nov 2026: the marquee flashed under the pointer. The hover zoom put the photo on a layer of its own mid-flight, and
+   the browser redrew it: one blank frame. The photos on the moving row no longer zoom; each card keeps one steady layer
+   from the start. The darkening and the paragraph on hover stay. */
+.cl-marquee .cl-tile img, .cl-marquee .cl-slide .cl-tile:hover img { transform: none; transition: none; }
+.cl-marquee .cl-slide-photo { transform: translateZ(0); backface-visibility: hidden; }
